@@ -36,7 +36,7 @@ From the repository root, run `pnpm build` and then
   The flights example defaults to dark mode. Light mode uses Positron and a
   pale background around the globe.
   Basemap labels render above the flows; the `basemapLabels` checkbox shows
-  or hides them in both projections and themes, independently of airport/location labels.
+  or hides them (hidden by default) in both projections and themes, independently of airport/location labels.
 - `/tests/globe.html` runs WebGL rendering/picking regression checks in the browser
   and prints `ALL CHECKS PASSED` when complete. It is not included in production builds.
 

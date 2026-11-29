@@ -6,9 +6,10 @@ export const initialConfig = Object.assign(UI_INITIAL, {
   globe: true,
   blendingMode: UI_INITIAL.blendingMode,
   darkMode: UI_INITIAL.darkMode,
+  colorScheme: 'SunsetDark',
   dataset: 'flights',
   canvasRendering: 'auto',
-  basemapLabels: true,
+  basemapLabels: false,
   wrapLongitude: true,
   pickable: true,
 });
