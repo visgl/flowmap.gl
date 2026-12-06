@@ -9,6 +9,10 @@ const HEIGHT = 480;
 const EQUAL_EARTH = '+proj=eqearth +lon_0=0 +datum=WGS84 +units=m';
 const NORTH_POLAR =
   '+proj=stere +lat_0=90 +lat_ts=71 +lon_0=0 +datum=WGS84 +units=m';
+const SWISS_LV95 =
+  '+proj=somerc +lat_0=46.9524055555556 +lon_0=7.43958333333333 +k_0=1 ' +
+  '+x_0=2600000 +y_0=1200000 +ellps=bessel ' +
+  '+towgs84=674.374,15.056,405.346,0,0,0,0 +units=m +no_defs';
 
 const harness = setupDeck({width: WIDTH, height: HEIGHT});
 
@@ -196,4 +200,50 @@ test('moves rendered positions when the CRS changes at runtime', async () => {
     isDrawn(pixelAt(pixels, after)),
     'Location should move to its polar stereographic position',
   );
+});
+
+test('renders, picks and bounds flows in a regional projection (Swiss LV95)', async () => {
+  const deck = harness.deck;
+  const viewport = await setCustomView(deck, SWISS_LV95, {
+    center: [8.23, 46.81, 0],
+    zoom: 7,
+  });
+  const swiss = {
+    locations: [
+      {id: 'ZH', lon: 8.655, lat: 47.413},
+      {id: 'GE', lon: 6.131, lat: 46.217},
+      {id: 'BE', lon: 7.625, lat: 46.822},
+      {id: 'NYC', lon: -74, lat: 40.7},
+    ],
+    flows: [
+      {origin: 'ZH', dest: 'GE', count: 100},
+      {origin: 'GE', dest: 'BE', count: 50},
+      {origin: 'NYC', dest: 'ZH', count: 10},
+    ],
+  };
+  const layer = makeLayer({
+    data: swiss,
+    flowLinesRenderingMode: 'straight',
+    flowEndpointsInViewportMode: 'both',
+  });
+  const pixels = await captureLayers(deck, [layer]);
+  for (const {id, lon, lat} of swiss.locations.slice(0, 3)) {
+    const position = viewport.project([lon, lat]);
+    assert(
+      isDrawn(pixelAt(pixels, position)),
+      `Expected ${id} at ${position.map(Math.round)}`,
+    );
+  }
+
+  const {viewport: state} = layer.state.dataProvider.getFlowmapState();
+  const [west, south, east, north] = state.custom.bounds;
+  assert(west > 0 && east < 20 && south > 40 && north < 55, 'Swiss bounds');
+  // The transatlantic flow has an endpoint outside the visible area.
+  assert.equal(layer.state.layersData.lineAttributes.length, 2);
+
+  const [ax, ay] = viewport.project([8.655, 47.413]);
+  const [bx, by] = viewport.project([6.131, 46.217]);
+  const info = deck.pickObject({x: (ax + bx) / 2, y: (ay + by) / 2, radius: 8});
+  assert(info?.picked, 'Swiss flow was not picked');
+  assert.equal(info.layer.id, layer.id);
 });

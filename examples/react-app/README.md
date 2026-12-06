@@ -74,8 +74,20 @@ and per-channel comparisons can alter mixed hues.
 
 `canvasRendering` selects `interleaved` or `separate`; `auto` preserves the
 existing interleaved default for both projections. `dataset` switches between
-the default global flights and the Bixi flat-map dataset. Bixi fits Montreal;
-returning to flights restores the initial global cameras.
+the default global flights, the Bixi flat-map dataset and Swiss migration.
+Bixi and Swiss migration fit their data; returning to flights restores the
+initial global cameras.
+
+The `equal-earth`, `robinson`, `north-polar` and `swiss-lv95` projections use
+deck.gl's experimental `CustomProjectionView` (see
+[`src/map/projections.ts`](src/map/projections.ts)). Tiled basemaps are not
+supported there, so the world projections draw Natural Earth land, fetched at
+runtime. `swiss-lv95` is the regional Swiss CH1903+ / LV95 projection
+(EPSG:2056) and shows migration between the 26 cantons
+([`public/data/swiss-migration`](public/data/swiss-migration)) over canton
+boundaries. Selecting it loads that dataset; selecting another dataset leaves it
+for `mercator`. These views always render on a separate canvas, and
+`canvasRendering` does not apply to them.
 
 For a dense view, disable clustering and location circles. Try `Sunset` for
 colored crossings, then toggle both themes, fading, opacity, and projection.

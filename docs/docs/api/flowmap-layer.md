@@ -413,6 +413,24 @@ new Deck({
   inverting the projection over a padded grid of screen samples. When the
   projection's domain edge or a pole is visible, the bounds conservatively widen
   (up to the whole world).
+- **Regional projections** work the same way. Give math.gl a PROJ definition:
+  EPSG codes are not resolved without a registry. For example, Swiss CH1903+ /
+  LV95 (EPSG:2056), including its datum shift from WGS84:
+
+  ```typescript
+  const SWISS_LV95 =
+    '+proj=somerc +lat_0=46.9524055555556 +lon_0=7.43958333333333 +k_0=1 ' +
+    '+x_0=2600000 +y_0=1200000 +ellps=bessel ' +
+    '+towgs84=674.374,15.056,405.346,0,0,0,0 +units=m +no_defs';
+  ```
+
+  `CustomProjectionView` zoom is based on ground distance (512 common units per
+  Earth circumference at zoom 0), not on Web Mercator, so fit a region with
+  ground distances rather than `getViewStateForLocations`.
+- **Blending.** A `CustomProjectionView` cannot be interleaved with a basemap,
+  so with `blendingMode: 'non-accumulating'` follow the
+  [separate canvas](#separate-canvases) setup. Without it, flows outside the
+  vector basemap's polygons are drawn black.
 - **Changing the CRS** of a `CustomProjectionView` at runtime refreshes the projected
   positions without recreating the layer. As deck.gl requires, use a different
   layer `id` when moving a layer between `MapView`/`GlobeView` and

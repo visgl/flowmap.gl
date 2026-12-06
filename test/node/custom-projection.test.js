@@ -8,6 +8,12 @@ import {
 import {describe, expect, test} from 'vitest';
 
 const EQUAL_EARTH = '+proj=eqearth +lon_0=0 +datum=WGS84 +units=m';
+// Swiss CH1903+ / LV95 (EPSG:2056), a regional projection on another datum.
+const SWISS_LV95 =
+  '+proj=somerc +lat_0=46.9524055555556 +lon_0=7.43958333333333 +k_0=1 ' +
+  '+x_0=2600000 +y_0=1200000 +ellps=bessel ' +
+  '+towgs84=674.374,15.056,405.346,0,0,0,0 +units=m +no_defs';
+const METERS_PER_COMMON_UNIT = 40075016.6855 / 512;
 
 const accessors = {
   getLocationId: (d) => d.id,
@@ -68,6 +74,17 @@ describe('custom projection data', () => {
     expect(x).toBeGreaterThan(200);
     expect(x).toBeLessThan(256);
     expect(project(0, 0)).toEqual([0, 0]);
+  });
+
+  test('projects WGS84 into a regional CRS with a datum shift', async () => {
+    await prepareCustomProjection(SWISS_LV95);
+    const project = getCustomProjector(SWISS_LV95);
+    // The WGS84 position of the LV95 origin (old Bern observatory).
+    const [x, y] = project(7.438632495, 46.951082877).map(
+      (d) => d * METERS_PER_COMMON_UNIT,
+    );
+    expect(x).toBeCloseTo(2600000, 0);
+    expect(y).toBeCloseTo(1200000, 0);
   });
 
   test('keeps unresolvable definitions out of the cache without throwing', async () => {

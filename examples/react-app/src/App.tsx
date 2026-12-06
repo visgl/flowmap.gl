@@ -11,7 +11,11 @@ import type {
 } from '@deck.gl/core';
 import FlowmapCanvas from './map/FlowmapCanvas';
 import ProjectedCanvas from './map/ProjectedCanvas';
-import {CUSTOM_PROJECTIONS} from './map/projections';
+import {
+  CUSTOM_PROJECTIONS,
+  getProjectionDataset,
+  getProjectionViewState,
+} from './map/projections';
 import {FLOWMAP_LABELS_ANCHOR} from './map/basemap-style';
 import {fetchGlobeData} from './globe/data';
 import {initialConfig, initExampleGui} from './ui';
@@ -80,14 +84,15 @@ function App() {
     setDataError(undefined);
     (async () => {
       try {
-        const loadedData = await (config.dataset === 'bixi'
-          ? fetchData(config.clusteringMethod)
-          : fetchGlobeData(config.clusteringMethod));
+        const loadedData = await loadDataset(
+          config.dataset,
+          config.clusteringMethod,
+        );
         if (!cancelled) {
           setData(loadedData);
           if (previousDataset.current !== config.dataset) {
             previousDataset.current = config.dataset;
-            if (config.dataset === 'bixi') {
+            if (config.dataset !== 'flights') {
               const camera = getViewStateForLocations(
                 loadedData.locations,
                 (loc: LocationDatum) => [loc.lon, loc.lat],
@@ -95,10 +100,20 @@ function App() {
               );
               setViewState((previous) => ({...previous, ...camera}));
               setGlobeViewState(camera);
-              setCustomViewState({
-                center: [camera.longitude, camera.latitude, 0],
-                zoom: camera.zoom,
-              });
+              const projection = CUSTOM_PROJECTIONS[config.projection];
+              setCustomViewState(
+                projection?.basemap === 'regional'
+                  ? getProjectionViewState(
+                      projection,
+                      globalThis.innerWidth,
+                      globalThis.innerHeight,
+                      FRAME_PADDING,
+                    )
+                  : {
+                      center: [camera.longitude, camera.latitude, 0],
+                      zoom: camera.zoom,
+                    },
+              );
             } else {
               setGlobeViewState({longitude: -25, latitude: 25, zoom: 1.6});
               const projection = CUSTOM_PROJECTIONS[config.projection];
@@ -123,11 +138,42 @@ function App() {
     };
   }, [config.clusteringMethod, config.dataset]);
 
-  // Frame each world projection when switching to it.
+  // Regional projections only make sense with the dataset they were made for:
+  // selecting one loads its dataset, and loading another dataset leaves it.
+  // On page load the projection from the URL wins.
+  // Compare with the last dataset, so StrictMode's effect replay is a no-op.
+  const lastDataset = useRef(config.dataset);
+  useEffect(() => {
+    if (lastDataset.current === config.dataset) return;
+    lastDataset.current = config.dataset;
+    const required = getProjectionDataset(config.projection);
+    if (required && required !== config.dataset) {
+      setConfigValue('projection', 'mercator');
+    }
+  }, [config.dataset]);
+  useEffect(() => {
+    const required = getProjectionDataset(config.projection);
+    if (required && required !== config.dataset) {
+      setConfigValue('dataset', required);
+    }
+  }, [config.projection]);
+
+  // Frame world projections for world data, and regional ones for their region.
   useEffect(() => {
     const projection = CUSTOM_PROJECTIONS[config.projection];
-    if (projection && previousDataset.current !== 'bixi') {
-      setCustomViewState(projection.initialViewState);
+    if (
+      projection &&
+      (projection.basemap === 'regional' ||
+        previousDataset.current === 'flights')
+    ) {
+      setCustomViewState(
+        getProjectionViewState(
+          projection,
+          globalThis.innerWidth,
+          globalThis.innerHeight,
+          FRAME_PADDING,
+        ),
+      );
     }
   }, [config.projection]);
 
@@ -236,6 +282,7 @@ function App() {
       {customProjection ? (
         <ProjectedCanvas
           projection={customProjection}
+          blendingMode={config.blendingMode}
           darkMode={config.darkMode}
           viewState={customViewState}
           onViewStateChange={(viewState) => {
@@ -266,6 +313,23 @@ function App() {
       )}
     </div>
   );
+}
+
+// Keep framed data clear of the legend (bottom left) and the controls (right).
+const FRAME_PADDING = {top: 30, right: 290, bottom: 30, left: 190};
+
+const SWISS_MIGRATION_URL = `${import.meta.env.BASE_URL}data/swiss-migration`;
+
+function loadDataset(dataset: string, clusteringMethod: string) {
+  switch (dataset) {
+    case 'bixi':
+      return fetchData(clusteringMethod);
+    case 'swiss':
+      // Intercantonal migration in Switzerland, by canton of origin and destination.
+      return fetchData(clusteringMethod, SWISS_MIGRATION_URL);
+    default:
+      return fetchGlobeData(clusteringMethod);
+  }
 }
 
 function getTooltipState(

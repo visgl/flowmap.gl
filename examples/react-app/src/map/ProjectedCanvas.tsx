@@ -6,6 +6,11 @@ import {
 } from '@deck.gl/core';
 import {GeoJsonLayer, SolidPolygonLayer} from '@deck.gl/layers';
 import DeckGL from '@deck.gl/react/legacy';
+import {
+  type BlendingMode,
+  getFlowmapCanvasEffects,
+  getFlowmapCanvasStyle,
+} from '@flowmap.gl/layers';
 import {useEffect, useMemo, useState} from 'react';
 import type {CustomProjection} from './projections';
 
@@ -21,6 +26,7 @@ const LAND_URL =
 
 type ProjectedCanvasProps = {
   projection: CustomProjection;
+  blendingMode: BlendingMode;
   darkMode: boolean;
   viewState: CustomProjectionViewState;
   onViewStateChange: (viewState: CustomProjectionViewState) => void;
@@ -30,57 +36,58 @@ type ProjectedCanvasProps = {
 
 /**
  * A planar map in an arbitrary projected CRS (deck.gl's experimental
- * CustomProjectionView). Flow and location positions stay in WGS84: the view
- * converts them to the target CRS on the CPU. Changing `crs` keeps this Deck
- * and its layers, and refreshes the projected positions.
+ * CustomProjectionView), over Natural Earth land for world projections or a
+ * local GeoJSON file for regional ones. Flow and location positions stay in
+ * WGS84: the view converts them to the target CRS on the CPU. Changing `crs`
+ * keeps this Deck and its layers, and refreshes the projected positions.
  */
 export default function ProjectedCanvas({
   projection,
+  blendingMode,
   darkMode,
   viewState,
   onViewStateChange,
   layers,
   widgets,
 }: ProjectedCanvasProps) {
-  const land = useLand();
+  const basemapUrl =
+    projection.basemap === 'regional'
+      ? `${import.meta.env.BASE_URL}${projection.basemapUrl}`
+      : LAND_URL;
+  const features = useFeatures(basemapUrl);
   const views = useMemo(
     () =>
       new CustomProjectionView({
         id: 'projected',
         crs: projection.crs,
-        // Subdivide basemap polygon edges so they follow the projection.
-        resolution: 180,
+        // Subdivide world basemap edges so they follow the projection. Edges
+        // of small regional features are short enough already.
+        resolution: projection.basemap === 'world' ? 180 : undefined,
         controller: {dragRotate: false, touchRotate: false},
       }),
-    [projection.crs],
+    [projection.crs, projection.basemap],
   );
-  const outline = useMemo(() => [projection.getOutline()], [projection]);
-  const basemap = useMemo(() => {
-    const features = land?.features.filter((feature) =>
-      isNorthOf(feature, projection.minLatitude),
-    );
-    return [
-      new SolidPolygonLayer({
-        id: 'projected-ocean',
-        data: outline,
-        getPolygon: (ring) => ring,
-        getFillColor: darkMode ? [17, 24, 39] : [214, 226, 236],
-      }),
-      new GeoJsonLayer({
-        id: 'projected-land',
-        data: {
-          type: 'FeatureCollection',
-          features: features ?? [],
-        } as FeatureCollection as any,
-        stroked: false,
-        getFillColor: darkMode ? [45, 52, 64] : [246, 246, 242],
-      }),
-    ];
-  }, [land, projection, outline, darkMode]);
+  const basemap = useMemo(
+    () => getBasemapLayers(projection, features, darkMode),
+    [projection, features, darkMode],
+  );
+
+  // This is a separate canvas: non-accumulating blending needs an opaque clear
+  // and CSS blending against the page, or flows outside the basemap turn black.
+  const effects = useMemo(
+    () => getFlowmapCanvasEffects({blendingMode, darkMode}),
+    [blendingMode, darkMode],
+  );
+  const canvasStyle = useMemo(
+    () => getFlowmapCanvasStyle({blendingMode, darkMode}),
+    [blendingMode, darkMode],
+  );
 
   return (
     <DeckGL
       views={views}
+      effects={effects}
+      style={canvasStyle}
       viewState={viewState}
       onViewStateChange={({viewState}) =>
         onViewStateChange(viewState as CustomProjectionViewState)
@@ -91,19 +98,61 @@ export default function ProjectedCanvas({
   );
 }
 
-function useLand() {
-  const [land, setLand] = useState<FeatureCollection>();
+function getBasemapLayers(
+  projection: CustomProjection,
+  collection: FeatureCollection | undefined,
+  darkMode: boolean,
+): Layer[] {
+  if (projection.basemap === 'regional') {
+    return [
+      new GeoJsonLayer({
+        id: 'projected-regions',
+        data: (collection ?? EMPTY) as any,
+        getFillColor: darkMode ? [45, 52, 64] : [246, 246, 242],
+        getLineColor: darkMode ? [90, 100, 115] : [190, 195, 200],
+        lineWidthUnits: 'pixels',
+        getLineWidth: 1,
+      }),
+    ];
+  }
+  const features = collection?.features.filter((feature) =>
+    isNorthOf(feature, projection.minLatitude),
+  );
+  return [
+    new SolidPolygonLayer({
+      id: 'projected-ocean',
+      data: [projection.getOutline()],
+      getPolygon: (ring) => ring,
+      getFillColor: darkMode ? [17, 24, 39] : [214, 226, 236],
+    }),
+    new GeoJsonLayer({
+      id: 'projected-land',
+      data: {type: 'FeatureCollection', features: features ?? []} as any,
+      stroked: false,
+      getFillColor: darkMode ? [45, 52, 64] : [246, 246, 242],
+    }),
+  ];
+}
+
+const EMPTY: FeatureCollection = {type: 'FeatureCollection', features: []};
+
+function useFeatures(url: string) {
+  const [loaded, setLoaded] = useState<{
+    url: string;
+    collection: FeatureCollection;
+  }>();
   useEffect(() => {
     const controller = new AbortController();
-    fetch(LAND_URL, {signal: controller.signal})
+    fetch(url, {signal: controller.signal})
       .then((response) => response.json())
-      .then((collection: FeatureCollection) => setLand(collection))
+      .then((collection: FeatureCollection) => setLoaded({url, collection}))
       .catch(() => {
         // Flows still render without the basemap.
       });
     return () => controller.abort();
-  }, []);
-  return land;
+  }, [url]);
+  // Never draw one projection's basemap in another.
+  return loaded?.url === url ? loaded.collection : undefined;
 }
 
 /** Omit features that reach outside the projection's usable domain. */

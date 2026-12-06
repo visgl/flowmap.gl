@@ -17,7 +17,7 @@ export const initialConfig = Object.assign(UI_INITIAL, {
 
 export function initExampleGui(gui: Parameters<typeof initLilGui>[0]) {
   gui.add(initialConfig, 'projection', PROJECTION_NAMES);
-  gui.add(initialConfig, 'dataset', ['flights', 'bixi']);
+  gui.add(initialConfig, 'dataset', ['flights', 'bixi', 'swiss']);
   gui.add(initialConfig, 'canvasRendering', [
     'auto',
     'interleaved',

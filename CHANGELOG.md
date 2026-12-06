@@ -18,7 +18,9 @@
   `ViewportProps.custom`. Routes are not split at projection seams. (#116)
 - Add `prepareCustomProjection` and `getCustomProjector` to `@flowmap.gl/data`.
 - React example: add Equal Earth, Robinson and north polar stereographic
-  projections, with a Natural Earth land basemap and live projection switching.
+  projections, with a Natural Earth land basemap and live projection switching,
+  and a Swiss intercantonal migration dataset in the regional Swiss LV95
+  projection (EPSG:2056) over canton boundaries.
   The React examples use `@deck.gl/react/legacy` for the previous `DeckGL` API.
 
 ## [9.5.0] - 2026-11-15
