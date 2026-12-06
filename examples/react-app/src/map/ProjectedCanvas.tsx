@@ -115,8 +115,8 @@ function getBasemapLayers(
       }),
     ];
   }
-  const features = collection?.features.filter((feature) =>
-    isNorthOf(feature, projection.minLatitude),
+  const features = collection?.features.flatMap((feature) =>
+    clipToNorthOf(feature, projection.minLatitude),
   );
   return [
     new SolidPolygonLayer({
@@ -155,17 +155,53 @@ function useFeatures(url: string) {
   return loaded?.url === url ? loaded.collection : undefined;
 }
 
-/** Omit features that reach outside the projection's usable domain. */
-function isNorthOf(feature: Feature, latitude: number) {
-  if (latitude <= -90) return true;
-  let south = Infinity;
-  const visit = (coords: unknown): void => {
-    if (Array.isArray(coords) && typeof coords[1] === 'number') {
-      south = Math.min(south, coords[1]);
-    } else if (Array.isArray(coords)) {
-      coords.forEach(visit);
+type Position = number[];
+type Ring = Position[];
+
+/**
+ * Cut polygons at the projection's usable domain. Large features must be
+ * clipped rather than dropped: the Americas are one Natural Earth polygon that
+ * reaches -54°, so dropping it would remove both continents from a polar map.
+ */
+function clipToNorthOf(feature: Feature, latitude: number): Feature[] {
+  const {geometry} = feature;
+  if (latitude <= -90 || !geometry) return [feature];
+  const polygons =
+    geometry.type === 'Polygon'
+      ? [geometry.coordinates as Ring[]]
+      : geometry.type === 'MultiPolygon'
+        ? (geometry.coordinates as Ring[][])
+        : [];
+  const clipped = polygons.flatMap((rings) => {
+    const [outer, ...holes] = rings.map((ring) => clipRing(ring, latitude));
+    return outer
+      ? [[outer, ...holes.filter((ring) => ring !== undefined)]]
+      : [];
+  });
+  if (clipped.length === 0) return [];
+  return [
+    {
+      ...feature,
+      geometry: {type: 'MultiPolygon', coordinates: clipped},
+    },
+  ];
+}
+
+/** Sutherland–Hodgman clip of a closed ring to the half-plane lat >= latitude. */
+function clipRing(ring: Ring, latitude: number): Ring | undefined {
+  const output: Ring = [];
+  for (let i = 0; i < ring.length - 1; i++) {
+    const a = ring[i];
+    const b = ring[i + 1];
+    const aInside = a[1] >= latitude;
+    const bInside = b[1] >= latitude;
+    if (aInside) output.push(a);
+    if (aInside !== bInside) {
+      const t = (latitude - a[1]) / (b[1] - a[1]);
+      output.push([a[0] + t * (b[0] - a[0]), latitude]);
     }
-  };
-  visit(feature.geometry?.coordinates);
-  return south >= latitude;
+  }
+  if (output.length < 3) return undefined;
+  output.push(output[0]);
+  return output;
 }
