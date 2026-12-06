@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {WebMercatorViewport} from '@math.gl/web-mercator';
+import {WebMercatorViewport} from '@math.gl/geospatial/web-mercator';
 import {
   ClusterLevel,
   isCluster,
@@ -22,6 +22,8 @@ export const getViewportBoundingBox = (
   maxLocationCircleSize = 0,
 ): [number, number, number, number] => {
   if (viewport.globe) return [-180, -90, 180, 90];
+  // Computed by the layer from the custom projection's inverse.
+  if (viewport.custom) return viewport.custom.bounds;
   const pad = maxLocationCircleSize;
   const bounds = new WebMercatorViewport({
     ...viewport,

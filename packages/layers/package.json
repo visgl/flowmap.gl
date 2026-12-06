@@ -21,18 +21,18 @@
     "@flowmap.gl/data": "workspace:^"
   },
   "peerDependencies": {
-    "@deck.gl/core": "^9.4.0",
-    "@deck.gl/extensions": "^9.4.1",
-    "@deck.gl/layers": "^9.4.0",
-    "@luma.gl/core": "^9.4.0",
-    "@luma.gl/engine": "^9.4.0",
-    "@luma.gl/shadertools": "^9.4.0"
+    "@deck.gl/core": "^10.0.0-alpha.3",
+    "@deck.gl/extensions": "^10.0.0-alpha.3",
+    "@deck.gl/layers": "^10.0.0-alpha.3",
+    "@luma.gl/core": "^10.0.0",
+    "@luma.gl/engine": "^10.0.0",
+    "@luma.gl/shaders": "^10.0.0"
   },
   "gitHead": "c80d98fbc729b912b17f58142d4dc73da8c61cbe",
   "publishConfig": {
     "access": "public"
   },
   "devDependencies": {
-    "@deck.gl/extensions": "^9.4.1"
+    "@deck.gl/extensions": "^10.0.0-alpha.3"
   }
 }

@@ -18,13 +18,14 @@ import {
   LocalFlowmapDataProvider,
 } from '@flowmap.gl/data';
 import {load} from '@loaders.gl/core';
-import {CSVLoader} from '@loaders.gl/csv';
-import type {ArrayRowTable, ObjectRowTable} from '@loaders.gl/schema';
+import {CSVLoader} from '@loaders.gl/tables/csv';
 import {getClusterLevelsH3} from '@flowmap.gl/examples-common/src/h3-clustering.js';
 
 const LOADERS = [CSVLoader];
+// loaders.gl v5 parses CSV to Arrow tables by default.
+const LOAD_OPTIONS = {csv: {shape: 'object-row-table'}} as const;
 
-function getRows(table: ObjectRowTable | ArrayRowTable) {
+function getRows(table: {data: unknown}) {
   return table.data as Array<Record<string, unknown>>;
 }
 
@@ -79,8 +80,8 @@ export default class WorkerFlowmapDataProvider implements FlowmapDataProvider<
 
   async loadData() {
     const [locations, flows] = await Promise.all([
-      load(this.props.locations.url, LOADERS),
-      load(this.props.flows.url, LOADERS),
+      load(this.props.locations.url, LOADERS, LOAD_OPTIONS),
+      load(this.props.flows.url, LOADERS, LOAD_OPTIONS),
     ]);
     this.localProvider.setFlowmapData({
       locations: getRows(locations) as LocationDatum[],

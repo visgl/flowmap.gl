@@ -11,6 +11,11 @@ export * from './FlowmapSelectors.js';
 export * from './selector-functions.js';
 export * from './time.js';
 export * from './getViewStateForLocations.js';
+export {
+  prepareCustomProjection,
+  getCustomProjector,
+} from './custom-projection.js';
+export type {CustomProjector} from './custom-projection.js';
 export * from './provider/FlowmapDataProvider.js';
 export * from './cluster/cluster.js';
 export * from './cluster/ClusterIndex.js';

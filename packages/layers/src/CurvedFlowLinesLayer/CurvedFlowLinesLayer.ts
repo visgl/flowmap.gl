@@ -108,12 +108,16 @@ export default class CurvedFlowLinesLayer<F> extends Layer {
     this.getAttributeManager()!.addInstanced({
       instanceSourcePositions: {
         accessor: 'getSourcePosition',
+        // Convert WGS84 positions to the target CRS of a CustomProjectionView.
+        ...this.usePositionTransforms(),
         size: 3,
         transition: false,
         type: 'float64',
       },
       instanceTargetPositions: {
         accessor: 'getTargetPosition',
+        // Convert WGS84 positions to the target CRS of a CustomProjectionView.
+        ...this.usePositionTransforms(),
         size: 3,
         transition: false,
         type: 'float64',

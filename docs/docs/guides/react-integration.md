@@ -18,7 +18,7 @@ npm install @flowmap.gl/layers @flowmap.gl/data deck.gl @deck.gl/react react-map
 
 ```tsx
 import {useState, useEffect} from 'react';
-import DeckGL from '@deck.gl/react';
+import DeckGL from '@deck.gl/react/legacy';
 import {Map} from 'react-map-gl';
 import {FlowmapLayer} from '@flowmap.gl/layers';
 import {getViewStateForLocations} from '@flowmap.gl/data';
@@ -212,7 +212,7 @@ Here's a full example with UI controls for common settings:
 
 ```tsx
 import {useState, useEffect, useMemo} from 'react';
-import DeckGL from '@deck.gl/react';
+import DeckGL from '@deck.gl/react/legacy';
 import {Map} from 'react-map-gl';
 import {FlowmapLayer, PickingType} from '@flowmap.gl/layers';
 import {getViewStateForLocations} from '@flowmap.gl/data';

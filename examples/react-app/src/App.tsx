@@ -4,11 +4,21 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type {GlobeViewState, Layer} from '@deck.gl/core';
+import type {
+  CustomProjectionViewState,
+  GlobeViewState,
+  Layer,
+} from '@deck.gl/core';
 import FlowmapCanvas from './map/FlowmapCanvas';
+import ProjectedCanvas from './map/ProjectedCanvas';
+import {
+  CUSTOM_PROJECTIONS,
+  getProjectionDataset,
+  getProjectionViewState,
+} from './map/projections';
 import {FLOWMAP_LABELS_ANCHOR} from './map/basemap-style';
 import {fetchGlobeData} from './globe/data';
-import {initialConfig, initExampleGui} from './ui';
+import {initialConfig, initExampleGui, setWrapLongitudeEnabled} from './ui';
 import {
   getViewStateForLocations,
   type FlowmapData,
@@ -47,7 +57,14 @@ function App() {
     zoom: 1.6,
   });
   const [config, setConfigValue] = useUI(initialConfig, initExampleGui);
-  const globe = config.globe;
+  const globe = config.projection === 'globe';
+  // Planar projections other than Web Mercator use deck.gl's CustomProjectionView.
+  const customProjection = CUSTOM_PROJECTIONS[config.projection];
+  const [customViewState, setCustomViewState] =
+    useState<CustomProjectionViewState>(
+      () =>
+        customProjection?.initialViewState ?? {center: [0, 15, 0], zoom: 1.1},
+    );
   const interleaved = config.canvasRendering !== 'separate';
   const [viewState, setViewState] = useState<ViewportProps>({
     longitude: 0,
@@ -67,14 +84,15 @@ function App() {
     setDataError(undefined);
     (async () => {
       try {
-        const loadedData = await (config.dataset === 'bixi'
-          ? fetchData(config.clusteringMethod)
-          : fetchGlobeData(config.clusteringMethod));
+        const loadedData = await loadDataset(
+          config.dataset,
+          config.clusteringMethod,
+        );
         if (!cancelled) {
           setData(loadedData);
           if (previousDataset.current !== config.dataset) {
             previousDataset.current = config.dataset;
-            if (config.dataset === 'bixi') {
+            if (config.dataset !== 'flights') {
               const camera = getViewStateForLocations(
                 loadedData.locations,
                 (loc: LocationDatum) => [loc.lon, loc.lat],
@@ -82,8 +100,24 @@ function App() {
               );
               setViewState((previous) => ({...previous, ...camera}));
               setGlobeViewState(camera);
+              const projection = CUSTOM_PROJECTIONS[config.projection];
+              setCustomViewState(
+                projection?.basemap === 'regional'
+                  ? getProjectionViewState(
+                      projection,
+                      globalThis.innerWidth,
+                      globalThis.innerHeight,
+                      FRAME_PADDING,
+                    )
+                  : {
+                      center: [camera.longitude, camera.latitude, 0],
+                      zoom: camera.zoom,
+                    },
+              );
             } else {
               setGlobeViewState({longitude: -25, latitude: 25, zoom: 1.6});
+              const projection = CUSTOM_PROJECTIONS[config.projection];
+              if (projection) setCustomViewState(projection.initialViewState);
               setViewState((previous) => ({
                 ...previous,
                 longitude: 0,
@@ -104,9 +138,51 @@ function App() {
     };
   }, [config.clusteringMethod, config.dataset]);
 
+  // Regional projections only make sense with the dataset they were made for:
+  // selecting one loads its dataset, and loading another dataset leaves it.
+  // On page load the projection from the URL wins.
+  // Compare with the last dataset, so StrictMode's effect replay is a no-op.
+  const lastDataset = useRef(config.dataset);
+  useEffect(() => {
+    if (lastDataset.current === config.dataset) return;
+    lastDataset.current = config.dataset;
+    const required = getProjectionDataset(config.projection);
+    if (required && required !== config.dataset) {
+      setConfigValue('projection', 'mercator');
+    }
+  }, [config.dataset]);
+  useEffect(() => {
+    const required = getProjectionDataset(config.projection);
+    if (required && required !== config.dataset) {
+      setConfigValue('dataset', required);
+    }
+  }, [config.projection]);
+
+  // Frame world projections for world data, and regional ones for their region.
+  useEffect(() => {
+    const projection = CUSTOM_PROJECTIONS[config.projection];
+    if (
+      projection &&
+      (projection.basemap === 'regional' ||
+        previousDataset.current === 'flights')
+    ) {
+      setCustomViewState(
+        getProjectionViewState(
+          projection,
+          globalThis.innerWidth,
+          globalThis.innerHeight,
+          FRAME_PADDING,
+        ),
+      );
+    }
+  }, [config.projection]);
+
   useEffect(() => {
     setTooltip(undefined);
-  }, [globe, config.pickable]);
+  }, [config.projection, config.pickable]);
+  useEffect(() => {
+    setWrapLongitudeEnabled(config.projection === 'mercator');
+  }, [config.projection]);
   const handleViewStateChange = ({viewState}: any) => {
     if (globe) setGlobeViewState(viewState);
     else setViewState(viewState);
@@ -120,7 +196,9 @@ function App() {
       beforeId: string;
     } = {
       beforeId: FLOWMAP_LABELS_ANCHOR,
-      id: 'my-flowmap-layer',
+      // deck.gl requires a new layer ID when moving between MapView/GlobeView
+      // and CustomProjectionView. Custom CRS changes keep the same layer.
+      id: customProjection ? 'my-flowmap-layer-projected' : 'my-flowmap-layer',
       data,
       opacity: config.opacity,
       blendingMode: config.blendingMode,
@@ -196,7 +274,7 @@ function App() {
   }
   return (
     <div
-      className={`flowmap-container ${config.darkMode ? 'dark' : 'light'} ${globe ? 'globe' : 'flat'} ${interleaved ? 'interleaved' : 'separate-canvas'}`}
+      className={`flowmap-container ${config.darkMode ? 'dark' : 'light'} ${globe ? 'globe' : customProjection ? 'projected' : 'flat'} ${interleaved ? 'interleaved' : 'separate-canvas'}`}
       style={{position: 'relative'}}
     >
       {dataError && (
@@ -204,18 +282,33 @@ function App() {
           Unable to load data: {dataError}
         </div>
       )}
-      <FlowmapCanvas
-        key={`${globe ? 'globe' : 'flat'}-${interleaved}`}
-        projection={globe ? 'globe' : 'mercator'}
-        interleaved={interleaved}
-        blendingMode={config.blendingMode}
-        darkMode={config.darkMode}
-        labelsEnabled={config.basemapLabels}
-        initialViewState={globe ? globeViewState : viewState}
-        onMove={handleViewStateChange}
-        layers={layers}
-        widgets={widgets}
-      />
+      {customProjection ? (
+        <ProjectedCanvas
+          projection={customProjection}
+          blendingMode={config.blendingMode}
+          darkMode={config.darkMode}
+          viewState={customViewState}
+          onViewStateChange={(viewState) => {
+            setCustomViewState(viewState);
+            setTooltip(undefined);
+          }}
+          layers={layers}
+          widgets={widgets}
+        />
+      ) : (
+        <FlowmapCanvas
+          key={`${globe ? 'globe' : 'flat'}-${interleaved}`}
+          projection={globe ? 'globe' : 'mercator'}
+          interleaved={interleaved}
+          blendingMode={config.blendingMode}
+          darkMode={config.darkMode}
+          labelsEnabled={config.basemapLabels}
+          initialViewState={globe ? globeViewState : viewState}
+          onMove={handleViewStateChange}
+          layers={layers}
+          widgets={widgets}
+        />
+      )}
       {tooltip && (
         <div className="tooltip" style={tooltip.position}>
           {tooltip.content}
@@ -223,6 +316,23 @@ function App() {
       )}
     </div>
   );
+}
+
+// Keep framed data clear of the legend (bottom left) and the controls (right).
+const FRAME_PADDING = {top: 30, right: 290, bottom: 30, left: 190};
+
+const SWISS_MIGRATION_URL = `${import.meta.env.BASE_URL}data/swiss-migration`;
+
+function loadDataset(dataset: string, clusteringMethod: string) {
+  switch (dataset) {
+    case 'bixi':
+      return fetchData(clusteringMethod);
+    case 'swiss':
+      // Intercantonal migration in Switzerland, by canton of origin and destination.
+      return fetchData(clusteringMethod, SWISS_MIGRATION_URL);
+    default:
+      return fetchGlobeData(clusteringMethod);
+  }
 }
 
 function getTooltipState(

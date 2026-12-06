@@ -1,9 +1,10 @@
 import {initLilGui, UI_INITIAL} from '@flowmap.gl/examples-common';
+import {PROJECTION_NAMES, type ProjectionName} from './map/projections';
 
 // The shared GUI binds directly to UI_INITIAL. These controls belong only to
 // this example; the other example entry points keep their existing defaults.
 export const initialConfig = Object.assign(UI_INITIAL, {
-  globe: true,
+  projection: 'globe' as ProjectionName,
   blendingMode: UI_INITIAL.blendingMode,
   darkMode: UI_INITIAL.darkMode,
   colorScheme: 'SunsetDark',
@@ -14,21 +15,33 @@ export const initialConfig = Object.assign(UI_INITIAL, {
   pickable: true,
 });
 
+type Controller = ReturnType<Parameters<typeof initLilGui>[0]['add']>;
+let wrapLongitudeController: Controller | undefined;
+
+/** `wrapLongitude` only applies to Web Mercator: disable it elsewhere. */
+export function setWrapLongitudeEnabled(enabled: boolean) {
+  wrapLongitudeController?.enable(enabled);
+  wrapLongitudeController?.domElement.setAttribute(
+    'title',
+    enabled ? '' : 'Only applies to the mercator projection',
+  );
+}
+
 export function initExampleGui(gui: Parameters<typeof initLilGui>[0]) {
-  gui.add(initialConfig, 'globe', {globe: true, flat: false});
-  gui.add(initialConfig, 'dataset', ['flights', 'bixi']);
+  gui.add(initialConfig, 'projection', PROJECTION_NAMES);
+  gui.add(initialConfig, 'dataset', ['flights', 'bixi', 'swiss']);
   gui.add(initialConfig, 'canvasRendering', [
     'auto',
     'interleaved',
     'separate',
   ]);
   gui.add(initialConfig, 'basemapLabels');
-  gui.add(initialConfig, 'wrapLongitude');
+  wrapLongitudeController = gui.add(initialConfig, 'wrapLongitude');
   gui.add(initialConfig, 'pickable');
   initLilGui(gui);
 
   const linkControls = new Set([
-    'globe',
+    'projection',
     'dataset',
     'canvasRendering',
     'blendingMode',

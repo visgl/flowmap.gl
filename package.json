@@ -42,7 +42,7 @@
     "typescript": "^6.0.2"
   },
   "devDependencies": {
-    "@deck.gl/core": "^9.4.0",
+    "@deck.gl/core": "10.0.0-alpha.3",
     "@eslint/js": "^10.0.1",
     "@flowmap.gl/data": "workspace:*",
     "@flowmap.gl/layers": "workspace:*",

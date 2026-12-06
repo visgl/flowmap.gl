@@ -74,6 +74,8 @@ class FlowCirclesLayer extends Layer {
         fp64: this.use64bitPositions(),
         transition: true,
         accessor: 'getPosition',
+        // Convert WGS84 positions to the target CRS of a CustomProjectionView.
+        ...this.usePositionTransforms(),
       },
       instanceInRadius: {
         size: 1,

@@ -24,9 +24,10 @@ flowmap.gl requires the following peer dependencies:
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `deck.gl` | ^9.4.0 | WebGL-powered visualization framework |
-| `react` | ^18.0.0 | Required for React integration |
-| `react-dom` | ^18.0.0 | Required for React integration |
+| `deck.gl` | ^10.0.0-alpha.3 | WebGL-powered visualization framework |
+| `@luma.gl/core`, `@luma.gl/engine`, `@luma.gl/shaders` | ^10.0.0 | GPU rendering used by flowmap layers |
+| `react` | ^19.2.0 | Required for React integration |
+| `react-dom` | ^19.2.0 | Required for React integration |
 | `mapbox-gl` or `maplibre-gl` | ^2.0.0 | Background map (optional) |
 
 ## Quick Start
@@ -35,7 +36,7 @@ Here's a minimal example to render a flow map:
 
 ```tsx
 import {FlowmapLayer} from '@flowmap.gl/layers';
-import DeckGL from '@deck.gl/react';
+import DeckGL from '@deck.gl/react/legacy';
 
 // Define your location and flow data
 const locations = [
