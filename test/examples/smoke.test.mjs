@@ -117,6 +117,21 @@ for (const [example, dev] of [
           await route.fulfill({json: {version: 8, sources: {}, layers: []}});
         }
       });
+      // Deck and MapLibre only redraw on demand. Without a preserved drawing
+      // buffer, readPixels after an idle frame returns a cleared canvas, so
+      // waitForFlows would depend on catching the exact frame of a redraw.
+      await context.addInitScript(() => {
+        const {prototype} = globalThis.HTMLCanvasElement;
+        const getContext = prototype.getContext;
+        prototype.getContext = function (type, attributes) {
+          return type === 'webgl2' || type === 'webgl'
+            ? getContext.call(this, type, {
+                ...attributes,
+                preserveDrawingBuffer: true,
+              })
+            : getContext.call(this, type, attributes);
+        };
+      });
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', (error) => errors.push(error.message));
