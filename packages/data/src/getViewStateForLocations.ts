@@ -5,7 +5,7 @@
  */
 
 import {geoBounds} from 'd3-geo';
-import {fitBounds} from '@math.gl/web-mercator';
+import {fitBounds} from '@math.gl/geospatial/web-mercator';
 import type {
   FeatureCollection,
   GeometryCollection,

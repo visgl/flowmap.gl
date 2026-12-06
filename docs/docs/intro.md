@@ -25,7 +25,7 @@ npm install @flowmap.gl/layers @flowmap.gl/data deck.gl
 
 ```tsx
 import {FlowmapLayer} from '@flowmap.gl/layers';
-import DeckGL from '@deck.gl/react';
+import DeckGL from '@deck.gl/react/legacy';
 
 const layer = new FlowmapLayer({
   id: 'flowmap',

@@ -25,10 +25,12 @@ code {
 .dark {
   background: #000;
 }
-.globe.dark {
+.globe.dark,
+.projected.dark {
   background: linear-gradient(0deg, #000, #223);
 }
-.globe.light {
+.globe.light,
+.projected.light {
   background: linear-gradient(0deg, #f8fafc, #dfe8f0);
 }
 .basemap-status {

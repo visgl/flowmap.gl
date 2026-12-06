@@ -3,14 +3,13 @@
  * Copyright (c) 2018-2020 Teralytics
  * SPDX-License-Identifier: Apache-2.0
  */
-import {
-  CompositeLayer,
-  // Experimental (underscore) deck.gl export; re-check on deck.gl upgrades.
-  _GlobeViewport as GlobeViewport,
-  log,
-  type Viewport,
-} from '@deck.gl/core';
+import {CompositeLayer, log, type Viewport} from '@deck.gl/core';
 import GlobeOcclusionExtension from './GlobeOcclusionExtension.js';
+import {
+  getViewportProjection,
+  isCustomProjectionViewport,
+  isGlobeViewport,
+} from './projection.js';
 
 import {ScatterplotLayer} from '@deck.gl/layers';
 import LocationLabelsLayer, {
@@ -438,7 +437,7 @@ export default class FlowmapLayer<
       log.warn(
         `FlowmapLayer: view "${viewId}" was not found; layer is hidden`,
       )();
-    } else if (viewports.some((view) => view instanceof GlobeViewport)) {
+    } else if (hasNonMercatorViewport(viewports)) {
       // Mixed projections cannot share one set of clustered/rendered data.
       return viewports[0];
     }
@@ -453,13 +452,12 @@ export default class FlowmapLayer<
     if (viewId !== undefined) return viewport.id === viewId;
     const viewports = this._getViewports();
     return (
-      !viewports.some((view) => view instanceof GlobeViewport) ||
-      viewport.id === viewports[0].id
+      !hasNonMercatorViewport(viewports) || viewport.id === viewports[0].id
     );
   }
 
   private _isGlobe(): boolean {
-    return this._getViewport() instanceof GlobeViewport;
+    return isGlobeViewport(this._getViewport());
   }
 
   protected getSubLayerProps(props: Record<string, any> = {}): any {
@@ -897,23 +895,117 @@ export default class FlowmapLayer<
   }
 }
 
-function pickViewportProps(viewport: Record<string, any>): ViewportProps {
-  const {width, height, longitude, latitude, zoom, pitch, bearing} = viewport;
+/** Globe and custom projections cannot share data with other views. */
+function hasNonMercatorViewport(viewports: Viewport[]): boolean {
+  return viewports.some((view) => getViewportProjection(view) !== 'mercator');
+}
+
+/** Screen padding (in pixels) included in custom-projection viewport bounds. */
+const CUSTOM_BOUNDS_PADDING = 64;
+/** Grid samples per screen axis when inverting a custom projection. */
+const CUSTOM_BOUNDS_SAMPLES = 17;
+
+/**
+ * Conservative WGS84 bounds of a custom-projection viewport. The inverse is
+ * sampled over a padded screen grid: a projection's bounds are not a validity
+ * domain, so an invalid sample or a visible pole widens the result.
+ */
+function getCustomProjectionViewportBounds(
+  viewport: Viewport,
+  padding = CUSTOM_BOUNDS_PADDING,
+): [number, number, number, number] {
+  const {width, height} = viewport;
+  let west = Infinity;
+  let south = Infinity;
+  let east = -Infinity;
+  let north = -Infinity;
+  let invalid = false;
+  const n = CUSTOM_BOUNDS_SAMPLES - 1;
+  for (let i = 0; i <= n; i++) {
+    for (let j = 0; j <= n; j++) {
+      const x = -padding + ((width + 2 * padding) * i) / n;
+      const y = -padding + ((height + 2 * padding) * j) / n;
+      const [lng, lat] = viewport.unproject([x, y]);
+      if (
+        !Number.isFinite(lng) ||
+        !Number.isFinite(lat) ||
+        Math.abs(lat) > 90
+      ) {
+        invalid = true;
+        continue;
+      }
+      west = Math.min(west, lng);
+      east = Math.max(east, lng);
+      south = Math.min(south, lat);
+      north = Math.max(north, lat);
+    }
+  }
+  if (invalid || !(west <= east && south <= north)) {
+    // The domain edge is visible (or nothing could be inverted).
+    return [-180, -90, 180, 90];
+  }
+  const isOnScreen = ([x, y]: number[]) =>
+    x >= -padding &&
+    x <= width + padding &&
+    y >= -padding &&
+    y <= height + padding;
+  for (const pole of [90, -90]) {
+    const pixel = viewport.project([0, pole]);
+    if (pixel.every(Number.isFinite) && isOnScreen(pixel)) {
+      // Every meridian converges at a visible pole.
+      west = -180;
+      east = 180;
+      if (pole > 0) north = 90;
+      else south = -90;
+    }
+  }
+  // Sampled routes crossing the antimeridian would otherwise be missed.
+  if (east - west > 180) {
+    west = -180;
+    east = 180;
+  }
+  return [west, south, east, north];
+}
+
+function pickViewportProps(viewport: Viewport): ViewportProps {
+  if (isCustomProjectionViewport(viewport)) {
+    const {width, height, zoom, pitch, bearing} = viewport;
+    const [longitude, latitude] = viewport.unproject([width / 2, height / 2]);
+    const crs = viewport.crs?.signature;
+    return {
+      custom: {
+        crs: typeof crs === 'string' ? crs : undefined,
+        bounds: getCustomProjectionViewportBounds(viewport),
+      },
+      width,
+      height,
+      // Fall back if the inverse is invalid at the screen center.
+      longitude: Number.isFinite(longitude) ? longitude : 0,
+      latitude: Number.isFinite(latitude) ? latitude : 0,
+      // Common space is meters * 512 / circumference, so zoom matches the
+      // Mercator cluster levels' equatorial scale.
+      zoom,
+      pitch,
+      bearing,
+    };
+  }
+  const {width, height, longitude, latitude, zoom, pitch, bearing} =
+    viewport as Viewport & Record<string, any>;
   return {
-    ...(viewport instanceof GlobeViewport
+    ...(isGlobeViewport(viewport)
       ? {
           globe: {
             // A sphere of radius 1/(2π) matches Mercator's equatorial units.
             // Use the actual viewport scale to account for latitude zoom adjustment.
             clusterZoom: Math.log2(viewport.scale * Math.PI),
-            cameraPosition: Array.from(viewport.cameraPosition) as number[],
+            cameraPosition: Array.from(viewport.cameraPosition),
             viewProjectionMatrix: Array.from(
               viewport.viewProjectionMatrix,
             ) as number[],
           },
         }
       : // Repeated worlds show locations beyond ±180° (null if not repeating).
-        {repeat: Boolean(viewport.subViewports)}),
+        {repeat: Boolean((viewport as any).subViewports)}),
     width,
     height,
     longitude,

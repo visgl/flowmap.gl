@@ -360,13 +360,77 @@ An ignored selection becomes effective again when switching back to its projecti
 
 :::caution Experimental
 Globe support is experimental and may change in minor releases. It relies on
-deck.gl internals that are themselves experimental: the `_GlobeView` and
-`_GlobeViewport` exports (underscore-prefixed in deck.gl 9.4 and 10.0 alpha), and
+deck.gl internals that are themselves experimental: the `GlobeView` and
+`GlobeViewport` classes (underscore-prefixed before deck.gl 10), and
 deck.gl's internal globe radius of 256 common-space units, which is not part of
 its public API. A deck.gl release that changes either may require a matching
 flowmap.gl update. The `viewId`, `blendingMode`, `getFlowmapCanvasStyle`,
 `getFlowmapCanvasClearColor` and `getFlowmapCanvasEffects` APIs are also experimental.
 :::
+
+#### Custom projections
+
+:::caution Experimental
+Requires deck.gl v10. Custom projection support relies on deck.gl's experimental
+`_CustomProjectionView` and math.gl's projection engine, and may change in minor
+releases.
+:::
+
+With deck.gl's `_CustomProjectionView`, flows can be drawn in a planar projected
+coordinate reference system (CRS), such as Equal Earth, Robinson or a polar
+stereographic projection. Location coordinates stay WGS84 longitude/latitude:
+the view converts flow endpoints and location positions to the target CRS on the
+CPU (deck.gl's `usePositionTransforms()`), and the flowmap draws the arrows in the
+projected map plane.
+
+```typescript
+import {_CustomProjectionView as CustomProjectionView} from '@deck.gl/core';
+
+new Deck({
+  views: new CustomProjectionView({
+    crs: '+proj=eqearth +lon_0=0 +datum=WGS84 +units=m',
+    controller: true,
+  }),
+  initialViewState: {center: [0, 15, 0], zoom: 1},
+  layers: [new FlowmapLayer({...flowProps, id: 'flows-projected'})],
+});
+```
+
+- **Route semantics.** All three rendering modes work in the projected plane:
+  `'straight'` arrows are straight chords between the projected endpoints (not
+  projected great circles), `'curved'` routes bow off that chord, and
+  `'animated-straight'` pulse spacing is measured along the projected chord in
+  screen space, as on a Web Mercator map. Arrow width, endpoint trimming and
+  arrowheads are in pixels, as on flat maps.
+- **Curve bends** use the chord length in the target projection. The data provider
+  resolves the CRS definition with `@math.gl/geospatial/projection`, so this also
+  works with worker data providers (see `ViewportProps.custom`). Until a definition
+  resolves, or if it cannot be resolved, bends fall back to great-circle lengths.
+- **Clustering** uses the flat (Mercator) cluster hierarchy. A
+  `CustomProjectionView` zoom level has the same equatorial scale as a Web Mercator
+  zoom level, so generated cluster levels are selected by the view's zoom.
+- **Viewport filtering** uses WGS84 bounds of the visible area, computed by
+  inverting the projection over a padded grid of screen samples. When the
+  projection's domain edge or a pole is visible, the bounds conservatively widen
+  (up to the whole world).
+- **Changing the CRS** of a `CustomProjectionView` at runtime refreshes the projected
+  positions without recreating the layer. As deck.gl requires, use a different
+  layer `id` when moving a layer between `MapView`/`GlobeView` and
+  `CustomProjectionView`, and a separate layer instance (with `viewId`) per view
+  when displaying multiple views with different projections.
+
+Limitations:
+
+- Routes are not split at projection seams or interrupted-projection lobes.
+  A route whose endpoints lie on opposite sides of a seam (for example across the
+  antimeridian of a world projection centered on Greenwich) is drawn as a long
+  chord across the map. `wrapLongitude` has no effect in custom projections.
+- Endpoints must be inside the projection's valid domain. Positions that the CRS
+  cannot convert (for example the antipodal point of a stereographic projection)
+  are not drawn correctly; filter such locations out beforehand.
+- Tiled basemaps (MapLibre, Mapbox, `TileLayer`, `MVTLayer`) are not supported by
+  `CustomProjectionView`. Use vector layers such as `GeoJsonLayer` for a basemap,
+  as in the React example.
 
 #### `viewId`
 
@@ -374,8 +438,8 @@ flowmap.gl update. The `viewId`, `blendingMode`, `getFlowmapCanvasStyle`,
 - Default: unset
 
 When unset, flat-only setups retain the existing behavior of drawing in every view,
-with shared data state derived from the current viewport. If any view is a globe,
-an unbound flowmap draws only in the first view to avoid mixing projection-specific
+with shared data state derived from the current viewport. If any view is a globe
+or a custom projection, an unbound flowmap draws only in the first view to avoid mixing projection-specific
 data and shaders. Explicit `viewId` bindings draw and pick only in that view. If
 the bound view is temporarily absent, the layer warns and stays hidden until it
 returns, without throwing.

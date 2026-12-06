@@ -5,7 +5,7 @@
  */
 
 import {ReactNode, useEffect, useMemo, useState} from 'react';
-import DeckGL from '@deck.gl/react';
+import DeckGL from '@deck.gl/react/legacy';
 import {
   FlowmapLayer,
   FlowmapLayerPickingInfo,

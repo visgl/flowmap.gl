@@ -123,6 +123,23 @@ export interface ViewportProps {
     viewProjectionMatrix: number[];
   };
   /**
+   * Serializable state of a planar deck.gl `CustomProjectionView` viewport.
+   * Positions are WGS84; the view converts them to `crs` on the CPU.
+   */
+  custom?: {
+    /**
+     * CRS definition (e.g. a PROJ string) accepted by math.gl's projection
+     * engine. Data providers resolve it to compute curve offsets in the target
+     * projection; without it, they fall back to great-circle lengths.
+     */
+    crs?: string;
+    /**
+     * Conservative [west, south, east, north] WGS84 bounds of the visible area
+     * (including padding), used for viewport filtering.
+     */
+    bounds: [number, number, number, number];
+  };
+  /**
    * Whether a flat map repeats copies of the world horizontally (deck.gl
    * `MapView` `repeat`, or MapLibre's `renderWorldCopies`). Viewport queries
    * then wrap across the antimeridian.

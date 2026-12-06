@@ -2,17 +2,13 @@
  * Copyright (c) Flowmap.gl contributors
  * SPDX-License-Identifier: Apache-2.0
  */
-import {
-  COORDINATE_SYSTEM,
-  _GlobeViewport as GlobeViewport,
-  project32,
-  type Layer,
-} from '@deck.gl/core';
-import type {ShaderModule} from '@luma.gl/shadertools';
+import {project32, type Layer} from '@deck.gl/core';
+import {getViewportProjection} from './projection.js';
+import type {ShaderModule} from '@luma.gl/shaders';
 import {Geometry, type Model} from '@luma.gl/engine';
 
 /**
- * Shortest-path routes across the antimeridian on flat (Web Mercator) maps,
+ * Shortest-path routes across the antimeridian on Web Mercator maps,
  * following deck.gl's `LineLayer` `wrapLongitude`.
  *
  * Each flow instance contains two copies of its mesh, keeping both halves in
@@ -48,7 +44,11 @@ float antimeridian_normalize(float lng) {
 bool antimeridian_wrap(inout vec3 source, inout vec3 target) {
   antimeridian_side = float(gl_VertexID) < antimeridian.splitVertex ? 1.0 : -1.0;
   antimeridian_vDistance = -1.0;
-  if (antimeridian.enabled == 0.0 || project.projectionMode == PROJECTION_MODE_GLOBE) {
+  if (
+    antimeridian.enabled == 0.0 ||
+    project.projectionMode == PROJECTION_MODE_GLOBE ||
+    project.projectionMode == PROJECTION_MODE_CUSTOM_GEOSPATIAL
+  ) {
     return antimeridian_side > 0.0;
   }
   source.x = antimeridian_normalize(source.x);
@@ -137,7 +137,11 @@ export function createAntimeridianGeometry({
   return new Geometry({topology, vertexCount, attributes: doubled});
 }
 
-/** Draw both mesh copies only in flat geospatial views with wrapping enabled. */
+/**
+ * Draw both mesh copies only in Web Mercator views with wrapping enabled.
+ * Globe routes are already continuous, and custom projections receive
+ * positions converted on the CPU, so they never wrap in the shader.
+ */
 export function drawAntimeridian(
   layer: Layer,
   model: Model,
@@ -148,9 +152,8 @@ export function drawAntimeridian(
   const enabled =
     wrapLongitude &&
     viewport.isGeospatial &&
-    !(viewport instanceof GlobeViewport) &&
-    (coordinateSystem === COORDINATE_SYSTEM.LNGLAT ||
-      coordinateSystem === COORDINATE_SYSTEM.DEFAULT);
+    getViewportProjection(viewport) === 'mercator' &&
+    (coordinateSystem === 'lnglat' || coordinateSystem === 'default');
   const bridge = model.topology === 'triangle-strip' ? 2 : 0;
   model.setVertexCount(enabled ? 2 * vertexCount + bridge : vertexCount);
   model.shaderInputs.setProps({

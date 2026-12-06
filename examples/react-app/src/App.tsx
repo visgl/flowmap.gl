@@ -4,8 +4,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type {GlobeViewState, Layer} from '@deck.gl/core';
+import type {
+  CustomProjectionViewState,
+  GlobeViewState,
+  Layer,
+} from '@deck.gl/core';
 import FlowmapCanvas from './map/FlowmapCanvas';
+import ProjectedCanvas from './map/ProjectedCanvas';
+import {CUSTOM_PROJECTIONS} from './map/projections';
 import {FLOWMAP_LABELS_ANCHOR} from './map/basemap-style';
 import {fetchGlobeData} from './globe/data';
 import {initialConfig, initExampleGui} from './ui';
@@ -47,7 +53,14 @@ function App() {
     zoom: 1.6,
   });
   const [config, setConfigValue] = useUI(initialConfig, initExampleGui);
-  const globe = config.globe;
+  const globe = config.projection === 'globe';
+  // Planar projections other than Web Mercator use deck.gl's CustomProjectionView.
+  const customProjection = CUSTOM_PROJECTIONS[config.projection];
+  const [customViewState, setCustomViewState] =
+    useState<CustomProjectionViewState>(
+      () =>
+        customProjection?.initialViewState ?? {center: [0, 15, 0], zoom: 1.1},
+    );
   const interleaved = config.canvasRendering !== 'separate';
   const [viewState, setViewState] = useState<ViewportProps>({
     longitude: 0,
@@ -82,8 +95,14 @@ function App() {
               );
               setViewState((previous) => ({...previous, ...camera}));
               setGlobeViewState(camera);
+              setCustomViewState({
+                center: [camera.longitude, camera.latitude, 0],
+                zoom: camera.zoom,
+              });
             } else {
               setGlobeViewState({longitude: -25, latitude: 25, zoom: 1.6});
+              const projection = CUSTOM_PROJECTIONS[config.projection];
+              if (projection) setCustomViewState(projection.initialViewState);
               setViewState((previous) => ({
                 ...previous,
                 longitude: 0,
@@ -104,9 +123,17 @@ function App() {
     };
   }, [config.clusteringMethod, config.dataset]);
 
+  // Frame each world projection when switching to it.
+  useEffect(() => {
+    const projection = CUSTOM_PROJECTIONS[config.projection];
+    if (projection && previousDataset.current !== 'bixi') {
+      setCustomViewState(projection.initialViewState);
+    }
+  }, [config.projection]);
+
   useEffect(() => {
     setTooltip(undefined);
-  }, [globe, config.pickable]);
+  }, [config.projection, config.pickable]);
   const handleViewStateChange = ({viewState}: any) => {
     if (globe) setGlobeViewState(viewState);
     else setViewState(viewState);
@@ -120,7 +147,9 @@ function App() {
       beforeId: string;
     } = {
       beforeId: FLOWMAP_LABELS_ANCHOR,
-      id: 'my-flowmap-layer',
+      // deck.gl requires a new layer ID when moving between MapView/GlobeView
+      // and CustomProjectionView. Custom CRS changes keep the same layer.
+      id: customProjection ? 'my-flowmap-layer-projected' : 'my-flowmap-layer',
       data,
       opacity: config.opacity,
       blendingMode: config.blendingMode,
@@ -196,7 +225,7 @@ function App() {
   }
   return (
     <div
-      className={`flowmap-container ${config.darkMode ? 'dark' : 'light'} ${globe ? 'globe' : 'flat'} ${interleaved ? 'interleaved' : 'separate-canvas'}`}
+      className={`flowmap-container ${config.darkMode ? 'dark' : 'light'} ${globe ? 'globe' : customProjection ? 'projected' : 'flat'} ${interleaved ? 'interleaved' : 'separate-canvas'}`}
       style={{position: 'relative'}}
     >
       {dataError && (
@@ -204,18 +233,32 @@ function App() {
           Unable to load data: {dataError}
         </div>
       )}
-      <FlowmapCanvas
-        key={`${globe ? 'globe' : 'flat'}-${interleaved}`}
-        projection={globe ? 'globe' : 'mercator'}
-        interleaved={interleaved}
-        blendingMode={config.blendingMode}
-        darkMode={config.darkMode}
-        labelsEnabled={config.basemapLabels}
-        initialViewState={globe ? globeViewState : viewState}
-        onMove={handleViewStateChange}
-        layers={layers}
-        widgets={widgets}
-      />
+      {customProjection ? (
+        <ProjectedCanvas
+          projection={customProjection}
+          darkMode={config.darkMode}
+          viewState={customViewState}
+          onViewStateChange={(viewState) => {
+            setCustomViewState(viewState);
+            setTooltip(undefined);
+          }}
+          layers={layers}
+          widgets={widgets}
+        />
+      ) : (
+        <FlowmapCanvas
+          key={`${globe ? 'globe' : 'flat'}-${interleaved}`}
+          projection={globe ? 'globe' : 'mercator'}
+          interleaved={interleaved}
+          blendingMode={config.blendingMode}
+          darkMode={config.darkMode}
+          labelsEnabled={config.basemapLabels}
+          initialViewState={globe ? globeViewState : viewState}
+          onMove={handleViewStateChange}
+          layers={layers}
+          widgets={widgets}
+        />
+      )}
       {tooltip && (
         <div className="tooltip" style={tooltip.position}>
           {tooltip.content}

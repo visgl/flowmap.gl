@@ -119,12 +119,16 @@ export default class AnimatedFlowLinesLayer<F> extends Layer {
         type: 'float64',
         transition: true,
         accessor: 'getSourcePosition',
+        // Convert WGS84 positions to the target CRS of a CustomProjectionView.
+        ...this.usePositionTransforms(),
       },
       instanceTargetPositions: {
         size: 3,
         type: 'float64',
         transition: true,
         accessor: 'getTargetPosition',
+        // Convert WGS84 positions to the target CRS of a CustomProjectionView.
+        ...this.usePositionTransforms(),
       },
       instanceColors: {
         size: 4,
