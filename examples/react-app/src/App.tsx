@@ -18,7 +18,7 @@ import {
 } from './map/projections';
 import {FLOWMAP_LABELS_ANCHOR} from './map/basemap-style';
 import {fetchGlobeData} from './globe/data';
-import {initialConfig, initExampleGui} from './ui';
+import {initialConfig, initExampleGui, setWrapLongitudeEnabled} from './ui';
 import {
   getViewStateForLocations,
   type FlowmapData,
@@ -180,6 +180,9 @@ function App() {
   useEffect(() => {
     setTooltip(undefined);
   }, [config.projection, config.pickable]);
+  useEffect(() => {
+    setWrapLongitudeEnabled(config.projection === 'mercator');
+  }, [config.projection]);
   const handleViewStateChange = ({viewState}: any) => {
     if (globe) setGlobeViewState(viewState);
     else setViewState(viewState);

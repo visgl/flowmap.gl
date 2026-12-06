@@ -492,7 +492,9 @@ apart the shorter way, across the antimeridian. For example, a flight from Tokyo
 to Los Angeles crosses the Pacific instead of Eurasia and the Atlantic. This is
 deck.gl's standard `wrapLongitude` prop, with the same behavior as
 [`LineLayer`](https://deck.gl/docs/api-reference/layers/line-layer#wraplongitude).
-Globe routes always follow great circles and ignore it.
+It only applies to Web Mercator views. Globe routes always follow great circles
+and ignore it. [Custom projections](#custom-projections) ignore it too: their
+seams depend on the projection, and routes are not split at them.
 
 Like `LineLayer`, a wrapped route is cut at the ±180° meridian. One part is drawn
 in each copy of the world, and the parts meet without a seam or overlap when the

@@ -15,6 +15,18 @@ export const initialConfig = Object.assign(UI_INITIAL, {
   pickable: true,
 });
 
+type Controller = ReturnType<Parameters<typeof initLilGui>[0]['add']>;
+let wrapLongitudeController: Controller | undefined;
+
+/** `wrapLongitude` only applies to Web Mercator: disable it elsewhere. */
+export function setWrapLongitudeEnabled(enabled: boolean) {
+  wrapLongitudeController?.enable(enabled);
+  wrapLongitudeController?.domElement.setAttribute(
+    'title',
+    enabled ? '' : 'Only applies to the mercator projection',
+  );
+}
+
 export function initExampleGui(gui: Parameters<typeof initLilGui>[0]) {
   gui.add(initialConfig, 'projection', PROJECTION_NAMES);
   gui.add(initialConfig, 'dataset', ['flights', 'bixi', 'swiss']);
@@ -24,7 +36,7 @@ export function initExampleGui(gui: Parameters<typeof initLilGui>[0]) {
     'separate',
   ]);
   gui.add(initialConfig, 'basemapLabels');
-  gui.add(initialConfig, 'wrapLongitude');
+  wrapLongitudeController = gui.add(initialConfig, 'wrapLongitude');
   gui.add(initialConfig, 'pickable');
   initLilGui(gui);
 
