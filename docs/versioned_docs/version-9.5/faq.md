@@ -18,7 +18,7 @@ flowmap.gl accepts any object structure for locations and flows. You provide acc
 
 ### Do I need a Mapbox token?
 
-Only if you want a background map. flowmap.gl works with deck.gl directly and can render flows without any base map:
+No. flowmap.gl works with deck.gl directly and can render flows without any base map:
 
 ```typescript
 <DeckGL layers={[flowmapLayer]} controller={true}>
@@ -26,7 +26,7 @@ Only if you want a background map. flowmap.gl works with deck.gl directly and ca
 </DeckGL>
 ```
 
-To add a map, you'll need a token from [Mapbox](https://www.mapbox.com/) or use [MapLibre](https://maplibre.org/) with free tiles.
+To add a map, use [MapLibre](https://maplibre.org/) with free [OpenFreeMap](https://openfreemap.org/) tiles, as in the [React guide](./guides/react-integration.md). You only need a token if you choose [Mapbox](https://www.mapbox.com/) instead.
 
 ## Performance
 

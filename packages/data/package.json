@@ -43,7 +43,6 @@
     "@types/d3-time-format": "^4.0.3",
     "@types/geojson": "^7946.0.16",
     "@types/kdbush": "^3.0.5",
-    "@types/mapbox__geo-viewport": "^0.5.3",
     "@types/seedrandom": "^3.0.8"
   },
   "gitHead": "c80d98fbc729b912b17f58142d4dc73da8c61cbe",
