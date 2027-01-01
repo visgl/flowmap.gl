@@ -38,6 +38,8 @@ Create a `Map.svelte` component:
   export let data;
   export let darkMode = true;
   export let colorScheme = 'Teal';
+  export let flowLinesRenderingMode = 'straight';
+  export let clusteringEnabled = true;
 
   let mapContainer;
   let deckCanvas;
@@ -59,7 +61,6 @@ Create a `Map.svelte` component:
     // Initialize MapLibre
     map = new maplibregl.Map({
       container: mapContainer,
-      style: `https://tiles.openfreemap.org/styles/${darkMode ? 'dark' : 'positron'}`,
       interactive: false,
       center: [initialViewState.longitude, initialViewState.latitude],
       zoom: initialViewState.zoom,
@@ -82,8 +83,6 @@ Create a `Map.svelte` component:
       },
       layers: [],
     });
-
-    updateLayers();
   });
 
   onDestroy(() => {
@@ -91,9 +90,15 @@ Create a `Map.svelte` component:
     if (map) map.remove();
   });
 
-  function updateLayers() {
-    if (!deck || !data) return;
+  // Set the base map style, and switch it when darkMode changes
+  $: if (map) {
+    map.setStyle(
+      `https://tiles.openfreemap.org/styles/${darkMode ? 'dark' : 'positron'}`,
+    );
+  }
 
+  // Update the layer when any of the props used here change
+  $: if (deck && data) {
     deck.setProps({
       layers: [
         new FlowmapLayer({
@@ -102,6 +107,8 @@ Create a `Map.svelte` component:
           pickable: true,
           darkMode,
           colorScheme,
+          flowLinesRenderingMode,
+          clusteringEnabled,
           getLocationId: (loc) => loc.id,
           getLocationLat: (loc) => loc.lat,
           getLocationLon: (loc) => loc.lon,
@@ -113,16 +120,15 @@ Create a `Map.svelte` component:
       ],
     });
   }
-
-  // Re-render when props change
-  $: if (deck && data) {
-    updateLayers();
-  }
 </script>
 
 <div class="container">
   <div bind:this={mapContainer} class="map"></div>
-  <canvas bind:this={deckCanvas} class="deck"></canvas>
+  <canvas
+    bind:this={deckCanvas}
+    class="deck"
+    style:mix-blend-mode={darkMode ? 'screen' : 'darken'}
+  ></canvas>
 </div>
 
 <style>
@@ -135,9 +141,6 @@ Create a `Map.svelte` component:
     position: absolute;
     width: 100%;
     height: 100%;
-  }
-  .deck {
-    mix-blend-mode: screen;
   }
 </style>
 ```
@@ -209,6 +212,8 @@ Extend the component to support tooltips:
   export let data;
   export let darkMode = true;
   export let colorScheme = 'Teal';
+  export let flowLinesRenderingMode = 'straight';
+  export let clusteringEnabled = true;
 
   let mapContainer;
   let deckCanvas;
@@ -229,7 +234,6 @@ Extend the component to support tooltips:
 
     map = new maplibregl.Map({
       container: mapContainer,
-      style: `https://tiles.openfreemap.org/styles/${darkMode ? 'dark' : 'positron'}`,
       interactive: false,
       center: [initialViewState.longitude, initialViewState.latitude],
       zoom: initialViewState.zoom,
@@ -252,8 +256,6 @@ Extend the component to support tooltips:
       },
       layers: [],
     });
-
-    updateLayers();
   });
 
   onDestroy(() => {
@@ -274,9 +276,15 @@ Extend the component to support tooltips:
     };
   }
 
-  function updateLayers() {
-    if (!deck || !data) return;
+  // Set the base map style, and switch it when darkMode changes
+  $: if (map) {
+    map.setStyle(
+      `https://tiles.openfreemap.org/styles/${darkMode ? 'dark' : 'positron'}`,
+    );
+  }
 
+  // Update the layer when any of the props used here change
+  $: if (deck && data) {
     deck.setProps({
       layers: [
         new FlowmapLayer({
@@ -285,6 +293,8 @@ Extend the component to support tooltips:
           pickable: true,
           darkMode,
           colorScheme,
+          flowLinesRenderingMode,
+          clusteringEnabled,
           getLocationId: (loc) => loc.id,
           getLocationLat: (loc) => loc.lat,
           getLocationLon: (loc) => loc.lon,
@@ -297,15 +307,15 @@ Extend the component to support tooltips:
       ],
     });
   }
-
-  $: if (deck && data) {
-    updateLayers();
-  }
 </script>
 
 <div class="container">
   <div bind:this={mapContainer} class="map"></div>
-  <canvas bind:this={deckCanvas} class="deck"></canvas>
+  <canvas
+    bind:this={deckCanvas}
+    class="deck"
+    style:mix-blend-mode={darkMode ? 'screen' : 'darken'}
+  ></canvas>
 
   {#if tooltip}
     <div
@@ -334,9 +344,6 @@ Extend the component to support tooltips:
     position: absolute;
     width: 100%;
     height: 100%;
-  }
-  .deck {
-    mix-blend-mode: screen;
   }
   .tooltip {
     position: absolute;
