@@ -54,6 +54,11 @@ const config = {
         disableSwitch: false,
         respectPrefersColorScheme: false,
       },
+      docs: {
+        // Links from the landing page lead to the latest release, so don't show
+        // a previously visited version in the navbar there.
+        versionPersistence: 'none',
+      },
       navbar: {
         title: 'Flowmap.gl',
         logo: {
@@ -141,7 +146,7 @@ const config = {
         copyright: `
         <div style="display:flex; flex-direction:column; gap: 30px; align-items: center;">
         <a href="https://openjsf.org/" target="_blank" rel="noopener noreferrer">
-          <img src="img/openjsf-color-textw.svg" width="100" height="31" alt="OpenJS Foundation" style="margin-top:20px"/>
+          <img src="/img/openjsf-color-textw.svg" width="100" height="31" alt="OpenJS Foundation" style="margin-top:20px"/>
         </a>
         <div>Copyright © Flowmap.gl contributors</div>
         </div>
