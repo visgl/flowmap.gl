@@ -164,6 +164,23 @@ test('passes serializable viewport bounds and resolves the CRS for data', async 
   assert(offsets.length > 0 && offsets.every((d) => d > 0));
 });
 
+test('widens longitude bounds only for views crossing the antimeridian', async () => {
+  const deck = harness.deck;
+  for (const [crs, longitude, crosses] of [
+    [EQUAL_EARTH, 0, false],
+    [EQUAL_EARTH.replace('+lon_0=0', '+lon_0=180'), 180, true],
+  ]) {
+    await setCustomView(deck, crs, {center: [longitude, 0, 0], zoom: 1.7});
+    const layer = makeLayer();
+    deck.setProps({layers: [layer]});
+    await frames();
+    const {viewport} = layer.state.dataProvider.getFlowmapState();
+    const [west, , east] = viewport.custom.bounds;
+    assert(east - west > 180, 'The view should span more than a hemisphere');
+    assert.equal(west === -180 && east === 180, crosses, crs);
+  }
+});
+
 test('falls back to world bounds when the projection domain edge is visible', async () => {
   const deck = harness.deck;
   await setCustomView(deck, EQUAL_EARTH, {center: [0, 0, 0], zoom: -1});

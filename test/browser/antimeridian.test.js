@@ -1,4 +1,4 @@
-import {MapView, _GlobeView as GlobeView} from '@deck.gl/core';
+import {MapView, GlobeView} from '@deck.gl/core';
 import {FlowmapLayer} from '@flowmap.gl/layers';
 
 import {assert, beforeEach, test, vi} from 'vitest';

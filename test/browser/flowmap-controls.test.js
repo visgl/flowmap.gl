@@ -1,4 +1,4 @@
-import {MapView, _GlobeView as GlobeView} from '@deck.gl/core';
+import {MapView, GlobeView} from '@deck.gl/core';
 import {FlowmapLayer, FlowCirclesLayer} from '@flowmap.gl/layers';
 import {assert, test} from 'vitest';
 import {setupDeck, frames} from './helpers.js';
@@ -109,16 +109,20 @@ test.each(['flat', 'globe', 'high-zoom globe'])(
         pitch: projection === 'flat' ? 45 : 0,
       },
     });
-    for (const [props, expectedDepthTest, expectedCullMode] of [
-      [{}, false, 'none'],
-      [{parameters: {depthTest: true, cullMode: 'back'}}, true, 'back'],
+    for (const [props, expectedDepthCompare, expectedCullMode] of [
+      [{}, 'always', 'none'],
+      [
+        {parameters: {depthCompare: 'less-equal', cullMode: 'back'}},
+        'less-equal',
+        'back',
+      ],
       [
         {
           _subLayerProps: {
-            circles: {parameters: {depthTest: true, cullMode: 'front'}},
+            circles: {parameters: {depthCompare: 'less', cullMode: 'front'}},
           },
         },
-        true,
+        'less',
         'front',
       ],
     ]) {
@@ -129,7 +133,7 @@ test.each(['flat', 'globe', 'high-zoom globe'])(
         .getSubLayers()
         .find((sublayer) => sublayer instanceof FlowCirclesLayer);
       assert(circles, 'Circle sublayer missing');
-      assert.equal(circles.props.parameters.depthTest, expectedDepthTest);
+      assert.equal(circles.props.parameters.depthCompare, expectedDepthCompare);
       assert.equal(circles.props.parameters.cullMode, expectedCullMode);
     }
   },

@@ -2,11 +2,16 @@
 
 ## [Unreleased]
 
-- Upgrade to deck.gl v10 (`10.0.0-alpha.3`), luma.gl v10, math.gl v5 and
-  loaders.gl v5. `@flowmap.gl/layers` now requires `@deck.gl/*` `^10.0.0-alpha.3`
-  and `@luma.gl/core`, `@luma.gl/engine` and `@luma.gl/shaders` `^10.0.0`
+- Upgrade to deck.gl v10, luma.gl v10, math.gl v5 and loaders.gl v5.
+  `@flowmap.gl/layers` now requires `@deck.gl/*` `^10.0.0`
+  and `@luma.gl/core`, `@luma.gl/engine` and `@luma.gl/shaders` `^10.0.7`
   (`@luma.gl/shadertools` was renamed). `@flowmap.gl/data` depends on
   `@math.gl/geospatial` instead of `@math.gl/web-mercator`.
+- **WebGL2 must be requested explicitly.** deck.gl v10 prefers WebGPU for a
+  standalone `Deck` or `DeckGL`, which flowmap.gl layers do not support. Pass
+  `deviceProps: {type: 'webgl'}`. Map overlays keep using WebGL2.
+- deck.gl v10 ignores WebGL names in `parameters`. Replace `depthTest: true` with
+  `depthCompare: 'less-equal'` and `depthWriteEnabled: true`.
 - Migrate the globe occlusion shader injections to luma.gl v10 shader plugins.
 - Add experimental support for planar custom projections with deck.gl's
   `_CustomProjectionView` (for example Equal Earth, Robinson or polar
@@ -21,7 +26,7 @@
   projections, with a Natural Earth land basemap and live projection switching,
   and a Swiss intercantonal migration dataset in the regional Swiss LV95
   projection (EPSG:2056) over canton boundaries.
-  The React examples use `@deck.gl/react/legacy` for the previous `DeckGL` API.
+- Move the React examples to the deck.gl v10 `DeckGL` API, which requires React 19.
 
 ## [9.5.0] - 2026-11-15
 

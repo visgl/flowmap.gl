@@ -8,15 +8,15 @@
     "serve": "vite preview"
   },
   "dependencies": {
-    "@deck.gl/core": "10.0.0-alpha.3",
-    "@deck.gl/layers": "10.0.0-alpha.3",
+    "@deck.gl/core": "^10.0.0",
+    "@deck.gl/layers": "^10.0.0",
     "@flowmap.gl/data": "workspace:*",
     "@flowmap.gl/examples-common": "workspace:*",
     "@flowmap.gl/layers": "workspace:*",
-    "@loaders.gl/core": "^5.0.5",
-    "@luma.gl/core": "^10.0.0",
-    "@luma.gl/engine": "^10.0.0",
-    "@luma.gl/shaders": "^10.0.0",
+    "@loaders.gl/core": "^5.0.10",
+    "@luma.gl/core": "^10.0.7",
+    "@luma.gl/engine": "^10.0.7",
+    "@luma.gl/shaders": "^10.0.7",
     "d3-fetch": "^3.0.1",
     "lil-gui": "^0.21.0",
     "maplibre-gl": "^6.4.1"

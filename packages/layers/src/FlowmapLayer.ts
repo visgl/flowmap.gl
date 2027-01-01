@@ -39,7 +39,7 @@ import {
   isFlowmapData,
   isFlowmapDataProvider,
 } from '@flowmap.gl/data';
-import {type BlendingMode} from './flowBlending.js';
+import {NO_DEPTH_TEST, type BlendingMode} from './flowBlending.js';
 import AnimatedFlowLinesLayer from './AnimatedFlowLinesLayer/index.js';
 import CurvedFlowLinesLayer from './CurvedFlowLinesLayer/index.js';
 import {getGlobeFlowMaxDisplacementPixels} from './CurvedFlowLinesLayer/globe-flow.glsl.js';
@@ -237,6 +237,11 @@ export default class FlowmapLayer<
   }
 
   initializeState() {
+    if (this.context.device.type === 'webgpu') {
+      throw new Error(
+        "FlowmapLayer requires WebGL2. Pass deviceProps: {type: 'webgl'} to Deck or DeckGL.",
+      );
+    }
     this.state = {
       accessors: new FlowmapAggregateAccessors<L, F>(
         this.typedProps as FlowmapDataAccessors<L, F>,
@@ -473,7 +478,7 @@ export default class FlowmapLayer<
         // Mercator at high zoom but retains its default back-face culling.
         cullMode: 'none',
         // Globe occlusion is handled in the shader, without a depth buffer.
-        ...(globe ? {depthCompare: 'always', depthWriteEnabled: false} : {}),
+        ...(globe ? NO_DEPTH_TEST : {}),
         ...(this.typedProps.parameters as Record<string, unknown>),
         ...sublayerProps.parameters,
       },
@@ -702,16 +707,15 @@ export default class FlowmapLayer<
         const outlineColor = colorAsRgba(
           flowmapColors.outlineColor || (props.darkMode ? '#000' : '#fff'),
         );
+        const parameters = {
+          ...NO_DEPTH_TEST,
+          ...(props.parameters as Record<string, unknown> | undefined),
+        };
         const commonLineLayerProps = {
           data: lineAttributes,
           blendingMode: props.blendingMode,
           darkMode: props.darkMode,
-          parameters: {
-            ...((props.parameters as Record<string, unknown> | undefined) ??
-              {}),
-            // prevent z-fighting at non-zero bearing/pitch
-            depthTest: false,
-          },
+          parameters,
         };
         switch (flowLinesRenderingMode) {
           case 'animated-straight':
@@ -782,10 +786,7 @@ export default class FlowmapLayer<
               this.getSubLayerProps({
                 id: 'circles',
                 data: circleAttributes,
-                parameters: {
-                  ...FlowCirclesLayer.defaultProps.parameters,
-                  ...(props.parameters as Record<string, unknown>),
-                },
+                parameters,
                 emptyColor: props.darkMode
                   ? [0, 0, 0, 255]
                   : [255, 255, 255, 255],
@@ -839,9 +840,7 @@ export default class FlowmapLayer<
                           ? flowLineCurviness
                           : 0,
                       numSegments,
-                      parameters: {
-                        depthTest: false,
-                      },
+                      parameters,
                     }),
                   }),
                 );
@@ -856,9 +855,7 @@ export default class FlowmapLayer<
                       outlineColor: colorAsRgba(highlightColor),
                       outlineThickness: 1.5,
                       thicknessUnit: 12 * flowLineThicknessScale,
-                      parameters: {
-                        depthTest: false,
-                      },
+                      parameters,
                     }),
                   }),
                 );
@@ -920,8 +917,11 @@ function getCustomProjectionViewportBounds(
   let east = -Infinity;
   let north = -Infinity;
   let invalid = false;
+  let crossesAntimeridian = false;
   const n = CUSTOM_BOUNDS_SAMPLES - 1;
+  const previousColumn: number[] = [];
   for (let i = 0; i <= n; i++) {
+    let above: number | undefined;
     for (let j = 0; j <= n; j++) {
       const x = -padding + ((width + 2 * padding) * i) / n;
       const y = -padding + ((height + 2 * padding) * j) / n;
@@ -934,6 +934,11 @@ function getCustomProjectionViewportBounds(
         invalid = true;
         continue;
       }
+      // Longitudes only jump between neighboring samples at the antimeridian.
+      crossesAntimeridian ||=
+        Math.abs(lng - (above ?? lng)) > 180 ||
+        Math.abs(lng - (previousColumn[j] ?? lng)) > 180;
+      above = previousColumn[j] = lng;
       west = Math.min(west, lng);
       east = Math.max(east, lng);
       south = Math.min(south, lat);
@@ -959,8 +964,7 @@ function getCustomProjectionViewportBounds(
       else south = -90;
     }
   }
-  // Sampled routes crossing the antimeridian would otherwise be missed.
-  if (east - west > 180) {
+  if (crossesAntimeridian) {
     west = -180;
     east = 180;
   }

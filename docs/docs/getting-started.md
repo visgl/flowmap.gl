@@ -24,19 +24,25 @@ flowmap.gl requires the following peer dependencies:
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `deck.gl` | ^10.0.0-alpha.3 | WebGL-powered visualization framework |
-| `@luma.gl/core`, `@luma.gl/engine`, `@luma.gl/shaders` | ^10.0.0 | GPU rendering used by flowmap layers |
+| `deck.gl` | ^10.0.0 | WebGL-powered visualization framework |
+| `@luma.gl/core`, `@luma.gl/engine`, `@luma.gl/shaders` | ^10.0.7 | GPU rendering used by flowmap layers |
 | `react` | ^19.2.0 | Required for React integration |
 | `react-dom` | ^19.2.0 | Required for React integration |
 | `mapbox-gl` or `maplibre-gl` | ^2.0.0 | Background map (optional) |
 
 ## Quick Start
 
+:::note WebGL2 is required
+deck.gl v10 prefers WebGPU for a standalone `Deck` or `DeckGL`, but flowmap.gl layers
+only support WebGL2. Pass `deviceProps: {type: 'webgl'}`, as in the example below. The
+Mapbox and MapLibre overlays always use WebGL2 and don't need it.
+:::
+
 Here's a minimal example to render a flow map:
 
 ```tsx
 import {FlowmapLayer} from '@flowmap.gl/layers';
-import DeckGL from '@deck.gl/react/legacy';
+import {DeckGL} from '@deck.gl/react';
 
 // Define your location and flow data
 const locations = [
@@ -67,6 +73,7 @@ function App() {
 
   return (
     <DeckGL
+      deviceProps={{type: 'webgl'}}
       initialViewState={{
         longitude: -95,
         latitude: 39,

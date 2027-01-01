@@ -25,7 +25,7 @@ npm install @flowmap.gl/layers @flowmap.gl/data deck.gl
 
 ```tsx
 import {FlowmapLayer} from '@flowmap.gl/layers';
-import DeckGL from '@deck.gl/react/legacy';
+import {DeckGL} from '@deck.gl/react';
 
 const layer = new FlowmapLayer({
   id: 'flowmap',
@@ -47,6 +47,7 @@ const layer = new FlowmapLayer({
 });
 
 <DeckGL
+  deviceProps={{type: 'webgl'}}
   initialViewState={{longitude: -95, latitude: 38, zoom: 4}}
   controller={true}
   layers={[layer]}

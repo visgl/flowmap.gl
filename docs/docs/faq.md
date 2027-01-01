@@ -21,9 +21,11 @@ flowmap.gl accepts any object structure for locations and flows. You provide acc
 Only if you want a background map. flowmap.gl works with deck.gl directly and can render flows without any base map:
 
 ```typescript
-<DeckGL layers={[flowmapLayer]} controller={true}>
-  {/* No map component needed */}
-</DeckGL>
+<DeckGL
+  deviceProps={{type: 'webgl'}}
+  layers={[flowmapLayer]}
+  controller={true}
+/>
 ```
 
 To add a map, you'll need a token from [Mapbox](https://www.mapbox.com/) or use [MapLibre](https://maplibre.org/) with free tiles.
@@ -127,10 +129,13 @@ Set the proper blend mode and layer order:
 
 ```typescript
 <DeckGL
+  deviceProps={{type: 'webgl'}}
   style={{mixBlendMode: darkMode ? 'screen' : 'darken'}}
   layers={[flowmapLayer]}
 >
-  <Map style={mapStyle} />
+  <Html behind>
+    <Map mapStyle={mapStyle} />
+  </Html>
 </DeckGL>
 ```
 

@@ -102,6 +102,7 @@ const map = new mapboxgl.Map({
 
 // Initialize deck.gl
 const deck = new Deck({
+  deviceProps: {type: 'webgl'}, // flowmap.gl layers require WebGL2
   canvas: 'deck-canvas',
   width: '100%',
   height: '100%',
@@ -267,6 +268,7 @@ async function init() {
 
   // Initialize deck.gl
   deck = new Deck({
+    deviceProps: {type: 'webgl'}, // flowmap.gl layers require WebGL2
     canvas: 'deck-canvas',
     width: '100%',
     height: '100%',

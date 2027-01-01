@@ -5,7 +5,8 @@
 import {project32, type Layer} from '@deck.gl/core';
 import {getViewportProjection} from './projection.js';
 import type {ShaderModule} from '@luma.gl/shaders';
-import {Geometry, type Model} from '@luma.gl/engine';
+import {Geometry, type Model, type ModelDrawOptions} from '@luma.gl/engine';
+import type {RenderPass} from '@luma.gl/core';
 
 /**
  * Shortest-path routes across the antimeridian on Web Mercator maps,
@@ -146,6 +147,8 @@ export function drawAntimeridian(
   layer: Layer,
   model: Model,
   vertexCount: number,
+  renderPass: RenderPass,
+  drawOptions: ModelDrawOptions,
 ): void {
   const {wrapLongitude, coordinateSystem} = layer.props;
   const {viewport} = layer.context;
@@ -164,5 +167,5 @@ export function drawAntimeridian(
       splitVertex: vertexCount + bridge / 2,
     },
   });
-  model.draw(layer.context.renderPass!);
+  model.draw(renderPass, drawOptions);
 }

@@ -5,12 +5,7 @@ import {
   type Widget,
 } from '@deck.gl/core';
 import {GeoJsonLayer, SolidPolygonLayer} from '@deck.gl/layers';
-import DeckGL from '@deck.gl/react/legacy';
-import {
-  type BlendingMode,
-  getFlowmapCanvasEffects,
-  getFlowmapCanvasStyle,
-} from '@flowmap.gl/layers';
+import {DeckGL} from '@deck.gl/react';
 import {useEffect, useMemo, useState} from 'react';
 import type {CustomProjection} from './projections';
 
@@ -24,9 +19,11 @@ type FeatureCollection = {type: 'FeatureCollection'; features: Feature[]};
 const LAND_URL =
   'https://d2ad6b4ur7yvpq.cloudfront.net/naturalearth-3.3.0/ne_50m_land.geojson';
 
+// Flowmap layers are written in GLSL, but deck.gl prefers WebGPU.
+const WEBGL = {type: 'webgl'} as const;
+
 type ProjectedCanvasProps = {
   projection: CustomProjection;
-  blendingMode: BlendingMode;
   darkMode: boolean;
   viewState: CustomProjectionViewState;
   onViewStateChange: (viewState: CustomProjectionViewState) => void;
@@ -43,7 +40,6 @@ type ProjectedCanvasProps = {
  */
 export default function ProjectedCanvas({
   projection,
-  blendingMode,
   darkMode,
   viewState,
   onViewStateChange,
@@ -64,30 +60,22 @@ export default function ProjectedCanvas({
         // of small regional features are short enough already.
         resolution: projection.basemap === 'world' ? 180 : undefined,
         controller: {dragRotate: false, touchRotate: false},
+        // The basemap is drawn in this canvas, so flows blend against it there.
+        // Non-accumulating blending also needs an opaque color around it.
+        clear: true,
+        clearColor: darkMode ? [10, 10, 20, 255] : [236, 241, 246, 255],
       }),
-    [projection.crs, projection.basemap],
+    [projection.crs, projection.basemap, darkMode],
   );
   const basemap = useMemo(
     () => getBasemapLayers(projection, features, darkMode),
     [projection, features, darkMode],
   );
 
-  // This is a separate canvas: non-accumulating blending needs an opaque clear
-  // and CSS blending against the page, or flows outside the basemap turn black.
-  const effects = useMemo(
-    () => getFlowmapCanvasEffects({blendingMode, darkMode}),
-    [blendingMode, darkMode],
-  );
-  const canvasStyle = useMemo(
-    () => getFlowmapCanvasStyle({blendingMode, darkMode}),
-    [blendingMode, darkMode],
-  );
-
   return (
     <DeckGL
+      deviceProps={WEBGL}
       views={views}
-      effects={effects}
-      style={canvasStyle}
       viewState={viewState}
       onViewStateChange={({viewState}) =>
         onViewStateChange(viewState as CustomProjectionViewState)

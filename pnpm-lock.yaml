@@ -25,8 +25,8 @@ importers:
         version: 6.0.2
     devDependencies:
       '@deck.gl/core':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(apache-arrow@21.1.0)
+        specifier: ^10.0.0
+        version: 10.0.0(apache-arrow@21.1.0)
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.2.0)
@@ -73,11 +73,11 @@ importers:
   examples/common:
     dependencies:
       '@deck.gl/core':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(apache-arrow@21.1.0)
+        specifier: ^10.0.0
+        version: 10.0.0(apache-arrow@21.1.0)
       '@deck.gl/layers':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@loaders.gl/core@5.0.5)(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/engine@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+        specifier: ^10.0.0
+        version: 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@loaders.gl/core@5.0.11)(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/engine@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
       '@flowmap.gl/data':
         specifier: workspace:*
         version: link:../../packages/data
@@ -85,17 +85,17 @@ importers:
         specifier: workspace:*
         version: link:../../packages/layers
       '@loaders.gl/core':
-        specifier: ^5.0.5
-        version: 5.0.5
+        specifier: ^5.0.10
+        version: 5.0.11
       '@luma.gl/core':
-        specifier: ^10.0.0
-        version: 10.0.0(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(apache-arrow@21.1.0)
       '@luma.gl/engine':
-        specifier: ^10.0.0
-        version: 10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)
       '@luma.gl/shaders':
-        specifier: ^10.0.0
-        version: 10.0.0(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(apache-arrow@21.1.0)
       d3-fetch:
         specifier: ^3.0.1
         version: 3.0.1
@@ -112,20 +112,20 @@ importers:
   examples/react-app:
     dependencies:
       '@deck.gl/core':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(apache-arrow@21.1.0)
+        specifier: ^10.0.0
+        version: 10.0.0(apache-arrow@21.1.0)
       '@deck.gl/layers':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@loaders.gl/core@5.0.5)(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/engine@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+        specifier: ^10.0.0
+        version: 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@loaders.gl/core@5.0.11)(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/engine@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
       '@deck.gl/maplibre':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)(maplibre-gl@6.16.0)
+        specifier: ^10.0.0
+        version: 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)(maplibre-gl@6.16.0)
       '@deck.gl/react':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@deck.gl/layers@10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@loaders.gl/core@5.0.5)(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/engine@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0))(@deck.gl/maplibre@10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)(maplibre-gl@6.16.0))(@deck.gl/widgets@10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0)))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+        specifier: ^10.0.0
+        version: 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@deck.gl/layers@10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@loaders.gl/core@5.0.11)(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/engine@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0))(@deck.gl/maplibre@10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)(maplibre-gl@6.16.0))(@deck.gl/widgets@10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0)))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       '@deck.gl/widgets':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0))
+        specifier: ^10.0.0
+        version: 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0))
       '@flowmap.gl/data':
         specifier: workspace:*
         version: link:../../packages/data
@@ -136,17 +136,17 @@ importers:
         specifier: workspace:*
         version: link:../../packages/layers
       '@loaders.gl/core':
-        specifier: ^5.0.5
-        version: 5.0.5
+        specifier: ^5.0.10
+        version: 5.0.11
       '@luma.gl/core':
-        specifier: ^10.0.0
-        version: 10.0.0(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(apache-arrow@21.1.0)
       '@luma.gl/engine':
-        specifier: ^10.0.0
-        version: 10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)
       '@luma.gl/shaders':
-        specifier: ^10.0.0
-        version: 10.0.0(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(apache-arrow@21.1.0)
       maplibre-gl:
         specifier: ^6.4.1
         version: 6.16.0
@@ -157,8 +157,8 @@ importers:
         specifier: ^19.2.5
         version: 19.2.5(react@19.2.5)
       react-map-gl:
-        specifier: ^8.1.3
-        version: 8.1.3(maplibre-gl@6.16.0)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+        specifier: ^8.2.0
+        version: 8.2.0(its-fine@2.1.1(@types/react@19.2.14)(react@19.2.5))(maplibre-gl@6.16.0)(react-dom@19.2.5(react@19.2.5))(react-reconciler@0.33.0(react@19.2.5))(react@19.2.5)
     devDependencies:
       '@types/react':
         specifier: ^19.2.14
@@ -194,17 +194,17 @@ importers:
   examples/react-worker-app:
     dependencies:
       '@deck.gl/core':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(apache-arrow@21.1.0)
+        specifier: ^10.0.0
+        version: 10.0.0(apache-arrow@21.1.0)
       '@deck.gl/layers':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@loaders.gl/core@5.0.5)(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/engine@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+        specifier: ^10.0.0
+        version: 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@loaders.gl/core@5.0.11)(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/engine@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
       '@deck.gl/react':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@deck.gl/layers@10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@loaders.gl/core@5.0.5)(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/engine@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0))(@deck.gl/maplibre@10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)(maplibre-gl@6.16.0))(@deck.gl/widgets@10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0)))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+        specifier: ^10.0.0
+        version: 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@deck.gl/layers@10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@loaders.gl/core@5.0.11)(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/engine@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0))(@deck.gl/maplibre@10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)(maplibre-gl@6.16.0))(@deck.gl/widgets@10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0)))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       '@deck.gl/widgets':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0))
+        specifier: ^10.0.0
+        version: 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0))
       '@flowmap.gl/data':
         specifier: workspace:*
         version: link:../../packages/data
@@ -215,20 +215,20 @@ importers:
         specifier: workspace:*
         version: link:../../packages/layers
       '@loaders.gl/core':
-        specifier: ^5.0.5
-        version: 5.0.5
+        specifier: ^5.0.10
+        version: 5.0.11
       '@loaders.gl/tables':
-        specifier: ^5.0.5
-        version: 5.0.5(@loaders.gl/core@5.0.5)
+        specifier: ^5.0.10
+        version: 5.0.11(@loaders.gl/core@5.0.11)
       '@luma.gl/core':
-        specifier: ^10.0.0
-        version: 10.0.0(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(apache-arrow@21.1.0)
       '@luma.gl/engine':
-        specifier: ^10.0.0
-        version: 10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)
       '@luma.gl/shaders':
-        specifier: ^10.0.0
-        version: 10.0.0(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(apache-arrow@21.1.0)
       comlink:
         specifier: ^4.4.2
         version: 4.4.2
@@ -242,8 +242,8 @@ importers:
         specifier: ^19.2.5
         version: 19.2.5(react@19.2.5)
       react-map-gl:
-        specifier: ^8.1.3
-        version: 8.1.3(maplibre-gl@6.16.0)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+        specifier: ^8.2.0
+        version: 8.2.0(its-fine@2.1.1(@types/react@19.2.14)(react@19.2.5))(maplibre-gl@6.16.0)(react-dom@19.2.5(react@19.2.5))(react-reconciler@0.33.0(react@19.2.5))(react@19.2.5)
     devDependencies:
       '@types/react':
         specifier: ^19.2.14
@@ -283,11 +283,11 @@ importers:
         version: 3.0.1
     devDependencies:
       '@deck.gl/core':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(apache-arrow@21.1.0)
+        specifier: ^10.0.0
+        version: 10.0.0(apache-arrow@21.1.0)
       '@deck.gl/layers':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@loaders.gl/core@5.0.5)(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/engine@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+        specifier: ^10.0.0
+        version: 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@loaders.gl/core@5.0.11)(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/engine@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
       '@flowmap.gl/data':
         specifier: workspace:*
         version: link:../../packages/data
@@ -298,17 +298,17 @@ importers:
         specifier: workspace:*
         version: link:../../packages/layers
       '@loaders.gl/core':
-        specifier: ^5.0.5
-        version: 5.0.5
+        specifier: ^5.0.10
+        version: 5.0.11
       '@luma.gl/core':
-        specifier: ^10.0.0
-        version: 10.0.0(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(apache-arrow@21.1.0)
       '@luma.gl/engine':
-        specifier: ^10.0.0
-        version: 10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)
       '@luma.gl/shaders':
-        specifier: ^10.0.0
-        version: 10.0.0(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(apache-arrow@21.1.0)
       '@rollup/plugin-commonjs':
         specifier: ^29.0.2
         version: 29.0.2(rollup@4.60.1)
@@ -340,11 +340,11 @@ importers:
   examples/vite-app:
     dependencies:
       '@deck.gl/core':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(apache-arrow@21.1.0)
+        specifier: ^10.0.0
+        version: 10.0.0(apache-arrow@21.1.0)
       '@deck.gl/layers':
-        specifier: 10.0.0-alpha.3
-        version: 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@loaders.gl/core@5.0.5)(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/engine@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+        specifier: ^10.0.0
+        version: 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@loaders.gl/core@5.0.11)(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/engine@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
       '@flowmap.gl/data':
         specifier: workspace:*
         version: link:../../packages/data
@@ -355,17 +355,17 @@ importers:
         specifier: workspace:*
         version: link:../../packages/layers
       '@loaders.gl/core':
-        specifier: ^5.0.5
-        version: 5.0.5
+        specifier: ^5.0.10
+        version: 5.0.11
       '@luma.gl/core':
-        specifier: ^10.0.0
-        version: 10.0.0(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(apache-arrow@21.1.0)
       '@luma.gl/engine':
-        specifier: ^10.0.0
-        version: 10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)
       '@luma.gl/shaders':
-        specifier: ^10.0.0
-        version: 10.0.0(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(apache-arrow@21.1.0)
       d3-fetch:
         specifier: ^3.0.1
         version: 3.0.1
@@ -387,7 +387,7 @@ importers:
     dependencies:
       '@math.gl/geospatial':
         specifier: ^5.0.6
-        version: 5.0.6(apache-arrow@21.1.0)
+        version: 5.0.7(apache-arrow@21.1.0)
       d3-array:
         specifier: ^3.2.4
         version: 3.2.4
@@ -465,27 +465,27 @@ importers:
   packages/layers:
     dependencies:
       '@deck.gl/core':
-        specifier: ^10.0.0-alpha.3
-        version: 10.0.0-alpha.3(apache-arrow@21.1.0)
+        specifier: ^10.0.0
+        version: 10.0.0(apache-arrow@21.1.0)
       '@deck.gl/layers':
-        specifier: ^10.0.0-alpha.3
-        version: 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@loaders.gl/core@5.0.5)(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/engine@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+        specifier: ^10.0.0
+        version: 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@loaders.gl/core@5.0.11)(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/engine@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
       '@flowmap.gl/data':
         specifier: workspace:^
         version: link:../data
       '@luma.gl/core':
-        specifier: ^10.0.0
-        version: 10.0.0(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(apache-arrow@21.1.0)
       '@luma.gl/engine':
-        specifier: ^10.0.0
-        version: 10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)
       '@luma.gl/shaders':
-        specifier: ^10.0.0
-        version: 10.0.0(apache-arrow@21.1.0)
+        specifier: ^10.0.7
+        version: 10.0.7(apache-arrow@21.1.0)
     devDependencies:
       '@deck.gl/extensions':
-        specifier: ^10.0.0-alpha.3
-        version: 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/engine@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+        specifier: ^10.0.0
+        version: 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/engine@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
 
 packages:
 
@@ -563,50 +563,50 @@ packages:
   '@blazediff/core@1.9.1':
     resolution: {integrity: sha512-ehg3jIkYKulZh+8om/O25vkvSsXXwC+skXmyA87FFx6A/45eqOkZsBltMw/TVteb0mloiGT8oGRTcjRAz66zaA==}
 
-  '@deck.gl/core@10.0.0-alpha.3':
-    resolution: {integrity: sha512-9y5NtYJEcrfhYpo5wn5Vp8yQ1T1/9Lws6wPl5GdV2JPJK1J7UoDRXeOJnISDbl8clMXDwaIh6ETm0uuXVP90bA==}
+  '@deck.gl/core@10.0.0':
+    resolution: {integrity: sha512-PubJmwDuOpO7rwye6Hf+tBccxRKc+MDfozIuebU6AoGKjVac5swfulISgpGMU0/5B68TRc0uDIlWYtix2i/JcQ==}
     peerDependencies:
       apache-arrow: '>=17.0.0'
     peerDependenciesMeta:
       apache-arrow:
         optional: true
 
-  '@deck.gl/extensions@10.0.0-alpha.3':
-    resolution: {integrity: sha512-oYAn02mEF3kY4HPFvlP7z2W+E/TaSpIGfYTr3VUjEaugerU3zVpKtBORrsVXxP8V5wRYljrjDnwx3jejoaQ9NQ==}
+  '@deck.gl/extensions@10.0.0':
+    resolution: {integrity: sha512-A444R1P43Oz6kXwypyM3jBIBG//7XiN08Gmfec6vpVERmCJ2BqRqGta8riWSUMvAjjqumx0LHev+ZSNCN0aAXA==}
     peerDependencies:
-      '@deck.gl/core': ~10.0.0-alpha
-      '@luma.gl/core': ^10.0.0
-      '@luma.gl/engine': ^10.0.0
+      '@deck.gl/core': ~10.0.0
+      '@luma.gl/core': ~10.0.7
+      '@luma.gl/engine': ~10.0.7
 
-  '@deck.gl/layers@10.0.0-alpha.3':
-    resolution: {integrity: sha512-2/sr3N3o+axcUgGzFzKRbfIUPM/ojm98iLUcptzHmckNzWdYrpxVK/i8ZVAVdch+lEfaKrzVbd+gqP17vuBDfg==}
+  '@deck.gl/layers@10.0.0':
+    resolution: {integrity: sha512-ysOOqSXrX0UZ8ed87iRRBr7bsam2f8IKROGBomzh23+Kp6E9z8izXfbNW3pARf79T8T6mQ6MYkZQ5dzEYDJl/Q==}
     peerDependencies:
-      '@deck.gl/core': ~10.0.0-alpha
-      '@loaders.gl/core': ^5.0.3
-      '@luma.gl/core': ^10.0.0
-      '@luma.gl/engine': ^10.0.0
+      '@deck.gl/core': ~10.0.0
+      '@loaders.gl/core': ~5.0.10
+      '@luma.gl/core': ~10.0.7
+      '@luma.gl/engine': ~10.0.7
 
-  '@deck.gl/maplibre@10.0.0-alpha.3':
-    resolution: {integrity: sha512-Le/2jre81K8/s3PulImwDAZ7YsUyPvgsAu9Y7ksfFN3ENco5RVJR3Dyt3AERF4jvy0Lg48TA778VrVZOhHT4TA==}
+  '@deck.gl/maplibre@10.0.0':
+    resolution: {integrity: sha512-qnqjiejEtudavjMNZMwDCwBTr6ynlutxBYuBRjna4R2u8QPByCFC9/2C/UZodryw7saz/fO8TXZ78GnZfbo+vg==}
     peerDependencies:
-      '@deck.gl/core': ~10.0.0-alpha
-      '@luma.gl/core': ^10.0.0
+      '@deck.gl/core': ~10.0.0
+      '@luma.gl/core': ~10.0.7
       maplibre-gl: ^4.5.1 || ^5.0.0 || ^6.0.0
 
-  '@deck.gl/react@10.0.0-alpha.3':
-    resolution: {integrity: sha512-RKR4oMNbpaeyzyBHZOz0vMaIo7L65bWHsIfiz/z2hPXCWNEOQ5fouYVGaCBMlHACjKzaeWlDZz0eRnSLUxg6mA==}
+  '@deck.gl/react@10.0.0':
+    resolution: {integrity: sha512-BODqlZH4kYYZp68ncVgjWcp/9eUYyDxo7JQdk8fQrt+X+R00qRMQZpbLObGdNBC8b8OjXvYnO7ZGTf/sLdwSTg==}
     peerDependencies:
-      '@deck.gl/aggregation-layers': ~10.0.0-alpha
-      '@deck.gl/core': ~10.0.0-alpha
-      '@deck.gl/geo-layers': ~10.0.0-alpha
-      '@deck.gl/google-maps': ~10.0.0-alpha
-      '@deck.gl/layers': ~10.0.0-alpha
-      '@deck.gl/mapbox': ~10.0.0-alpha
-      '@deck.gl/maplibre': ~10.0.0-alpha
-      '@deck.gl/mesh-layers': ~10.0.0-alpha
-      '@deck.gl/widgets': ~10.0.0-alpha
-      react: ^19.2.0
-      react-dom: ^19.2.0
+      '@deck.gl/aggregation-layers': ~10.0.0
+      '@deck.gl/core': ~10.0.0
+      '@deck.gl/geo-layers': ~10.0.0
+      '@deck.gl/google-maps': ~10.0.0
+      '@deck.gl/layers': ~10.0.0
+      '@deck.gl/mapbox': ~10.0.0
+      '@deck.gl/maplibre': ~10.0.0
+      '@deck.gl/mesh-layers': ~10.0.0
+      '@deck.gl/widgets': ~10.0.0
+      react: ^19.0.0
+      react-dom: ^19.0.0
     peerDependenciesMeta:
       '@deck.gl/aggregation-layers':
         optional: true
@@ -622,12 +622,14 @@ packages:
         optional: true
       '@deck.gl/mesh-layers':
         optional: true
+      '@deck.gl/widgets':
+        optional: true
 
-  '@deck.gl/widgets@10.0.0-alpha.3':
-    resolution: {integrity: sha512-a0Zu/gTvThyAHsL2pH5+EVxiEAA/UNN/RrH4imLB2KOI7M+tN20qCiAlW0/qnYkLsTQhTBwe4lh7U4PuJDt/Jg==}
+  '@deck.gl/widgets@10.0.0':
+    resolution: {integrity: sha512-P1HCkwmj5THTQDnStQGHrKT3Jut37pHdIKiS3XebcJHISo4BU83Ln0c9Ag6B+uNgGIJlFT57h+T1s99rpUeOig==}
     peerDependencies:
-      '@deck.gl/core': ~10.0.0-alpha
-      '@luma.gl/core': ^10.0.0
+      '@deck.gl/core': ~10.0.0
+      '@luma.gl/core': ~10.0.7
 
   '@emnapi/core@1.4.5':
     resolution: {integrity: sha512-XsLw1dEOpkSX/WucdqUhPWP7hDxSvZiY+fsUC14h+FtQ2Ifni4znbBt8punRX+Uj2JG/uDb8nEHVKvrVlvdZ5Q==}
@@ -899,8 +901,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@loaders.gl/compression@5.0.5':
-    resolution: {integrity: sha512-Q4q0bAj0+1YdMpbe/lrhUh60GcEKViRzilX0mC2b5Auj+sW1mRbKigZJRYot87kVu1VhsGsjUtvLsmFWO6rRKg==}
+  '@loaders.gl/compression@5.0.11':
+    resolution: {integrity: sha512-8zFXlkduRPLyyPqTRdMcfu6LSW8BlfFHo9SKg7IM05Ty0ryQifbUyMAHFFIYvmkBWPXqMUB+wPSXWMa+j5Y1xA==}
     peerDependencies:
       '@loaders.gl/core': ~5.0.0-alpha.0
       brotli: ^1.3.2
@@ -926,21 +928,21 @@ packages:
       zstd-codec:
         optional: true
 
-  '@loaders.gl/core@5.0.5':
-    resolution: {integrity: sha512-8nEpIfu9dV3R6b+0etn59FDUznq29CVot9KH8spUkJAM2Bv3oly+5L40YBGF12Pm5047frjBev30zu2Uph14BQ==}
+  '@loaders.gl/core@5.0.11':
+    resolution: {integrity: sha512-LLjNAyzYyckFH2R2sCnn1uey66xZC8TqbH39yUJkZIDkJTF83B9UJVzm/2y7PmlKNJPcxToz1uLOqKU6HuR4gw==}
     peerDependencies:
       sharp: ^0.35.5
     peerDependenciesMeta:
       sharp:
         optional: true
 
-  '@loaders.gl/documents@5.0.5':
-    resolution: {integrity: sha512-LXSyp4RhdbjP8fnKUn/Uq+AgyLMWd9HNJiILBN0Jgxorn45qvl+SKGTs92EN+ibEUFjDEn/hB7KxLlGhkBRK1w==}
+  '@loaders.gl/documents@5.0.11':
+    resolution: {integrity: sha512-exgODyqISITnotplHqYGFuV2Br5UHU98fmZkVOo5k+OGvJXyHnAKzzPyCz0/gPLO9Dl0H06fhljLlgoNZfGFIg==}
     peerDependencies:
       '@loaders.gl/core': ~5.0.0-alpha.0
 
-  '@loaders.gl/images@5.0.5':
-    resolution: {integrity: sha512-0cxN92tt0cG52B+UTj8PKnW3cr/lJchyJwfBgdPhIrHLu23GFFinlrZY1IaAXs6xPdDP14U7pRWsYluHK8+2Yw==}
+  '@loaders.gl/images@5.0.11':
+    resolution: {integrity: sha512-2mp9irkktZt1bwx0hbC9johrdd+MMVR3OZESAUiEMwt7c1d6XVoAI5JUazcFvK1+zegPhAqH2p6KmYzlv/HHvw==}
     peerDependencies:
       '@loaders.gl/core': ~5.0.0-alpha.0
       texture-compressor: ^1.0.2
@@ -948,36 +950,39 @@ packages:
       texture-compressor:
         optional: true
 
-  '@loaders.gl/tables@5.0.5':
-    resolution: {integrity: sha512-61KZ17gnJUo9UjWVY8oDzkbRok5FbL2/+43V3abj7o90wIg0OUUNBWZCaDuwfDsRghT3sVBUbqVeFWlYSW9/Cg==}
+  '@loaders.gl/tables@5.0.11':
+    resolution: {integrity: sha512-olGmzMveGHlQ6XcCTx+16Qo4m7XvABZUGw2DHz7/RzRy5yysTMzQ9CoaLwPZtQJshiFuxdNVKEjv+Af/0S+vuw==}
     peerDependencies:
       '@loaders.gl/core': ~5.0.0-alpha.0
 
-  '@luma.gl/core@10.0.0':
-    resolution: {integrity: sha512-t3Sks+E2GO6Asc4iUQvY1vuCJeaXPNw5O37GWkT6LTWPpOyXEl502uGn2iqxDo5WEQh8kR0LIGCwPPEO7jNG4g==}
+  '@luma.gl/core@10.0.7':
+    resolution: {integrity: sha512-0OBZ5awUfuueRPQb9PfS1WlVr6udcCx7IUWAWgc/Ih9idjd1Ormm73JN9pdCS1F26G9GbRnV4heKw4+aaU3K6g==}
 
-  '@luma.gl/engine@10.0.0':
-    resolution: {integrity: sha512-IaMYfWgb7uJ6MBJDJBm7T17xJVz6qg7fFnf588ySvtXKQZVmTAqcFhSq0fKcDUih4zeUs0q3nbYvuKJZ0UjCSw==}
+  '@luma.gl/engine@10.0.7':
+    resolution: {integrity: sha512-qqYajDGRBhoJgjNI1TtHr113rWHlgl7fV0vSaLjs11IAZRRAbhB77cm8srlJovxTchnRO8KkEyBBKmmfZ3wtaQ==}
     peerDependencies:
-      '@luma.gl/core': ~10.0.0
-      '@luma.gl/shaders': ~10.0.0
+      '@luma.gl/core': ~10.0.7
+      '@luma.gl/shaders': ~10.0.7
       apache-arrow: '>=17.0.0'
     peerDependenciesMeta:
       apache-arrow:
         optional: true
 
-  '@luma.gl/graph@10.0.0':
-    resolution: {integrity: sha512-rk0eYUOp/cZndjdKiovIyER6Rw7L8Q9AAi27GogFVsh+cx5zAPXAMz+MwmNMqrLyFVmZLE8MeYw9WMgUm+eRfA==}
+  '@luma.gl/graph@10.0.7':
+    resolution: {integrity: sha512-P8RYQvE0+BTLUdBuzHbHzAwAZAYaP5Vs9PTvdbnxhXyTmOXe//cDAXUX1OR+LXXH7rJTpzvYIPrYKbFqiW5lAg==}
     peerDependencies:
-      '@luma.gl/core': ~10.0.0
-      '@luma.gl/shaders': ~10.0.0
+      '@luma.gl/core': ~10.0.7
+      '@luma.gl/shaders': ~10.0.7
       apache-arrow: '>=17.0.0'
+      ml-matrix: ^6.12.1
     peerDependenciesMeta:
       apache-arrow:
         optional: true
+      ml-matrix:
+        optional: true
 
-  '@luma.gl/shaders@10.0.0':
-    resolution: {integrity: sha512-w+fMvZ0HrQHgBOcSpPlU371m8IJAwh570objKmsLAwhVLIVr5GxC2KzoOaPFPxCsDMJV/BelDO+VzTumiB9DAA==}
+  '@luma.gl/shaders@10.0.7':
+    resolution: {integrity: sha512-21TP8MMR9eG5iBmOSQx7MuyqGudK0OzyGRXmZR5HSg/x/+eLxXhZsC5bu2RkQgs5mjTgLPIBq9d7E/Y7O1zcoA==}
 
   '@mapbox/jsonlint-lines-primitives@2.0.3':
     resolution: {integrity: sha512-0SElaV0uMxEnxzBhhX9WTuPyUeMsAN/SS0i16tjuba4/mio63MG9khjC1a0JAiPGXAwvwm4UfHJURCN7nyudQg==}
@@ -1026,6 +1031,14 @@ packages:
       apache-arrow:
         optional: true
 
+  '@math.gl/core@5.0.7':
+    resolution: {integrity: sha512-Rbtek5win1CiE1LofI1NxkWwfYw67si7Eql5TLFnJRBZf94m+KWiI1XJo3JtwXu+Vo5v8nVrvUku/kfi9sCLlA==}
+    peerDependencies:
+      apache-arrow: '>=17.0.0'
+    peerDependenciesMeta:
+      apache-arrow:
+        optional: true
+
   '@math.gl/earth@5.0.6':
     resolution: {integrity: sha512-M4EuEEGrmvvqi37++/F6R/dx8/iXnGBc2kLHTRiejM0/xMXK4SqwMilua5SsGvKqG8o/h8GQT8h+x6k+Ra3Kcw==}
 
@@ -1037,8 +1050,16 @@ packages:
       apache-arrow:
         optional: true
 
-  '@math.gl/geospatial@5.0.6':
-    resolution: {integrity: sha512-RonFAHyZL3N55goy0TiE4BiBqya84uODCwWvSGD+XIN0lNwWJyJs0UEr2YwOhty23kkcqL6SQZ1hNkPQnpea3A==}
+  '@math.gl/geometry@5.0.7':
+    resolution: {integrity: sha512-fT+ju6JiMPoRCHKRRrhBFiOr7ghS9hDiRZV9zzasyEf0pXoOo9SPLN5wyIGMzgLpG1XNrZlOnkv/0icbc8XI4g==}
+    peerDependencies:
+      apache-arrow: '>=17.0.0'
+    peerDependenciesMeta:
+      apache-arrow:
+        optional: true
+
+  '@math.gl/geospatial@5.0.7':
+    resolution: {integrity: sha512-+tk1SVTMxJUZfirfWSOVT0tk5wxSm6Su/rbhJFd/9SD/HPtTtneSt6HEq7euLUWHAD5ykOyG6yQ7WByEDssunQ==}
     peerDependencies:
       apache-arrow: '>=17.0.0'
     peerDependenciesMeta:
@@ -1053,8 +1074,19 @@ packages:
       apache-arrow:
         optional: true
 
+  '@math.gl/sql@5.0.7':
+    resolution: {integrity: sha512-9v86xBoeqz/NwenQj554hODrA3Km4z8xWluvjwMAv3zb5/rgNGV5aHIoxJlrKzPsp6HYo1XnVQjOEuAQQvL+yw==}
+    peerDependencies:
+      apache-arrow: '>=17.0.0'
+    peerDependenciesMeta:
+      apache-arrow:
+        optional: true
+
   '@math.gl/tasks@5.0.6':
     resolution: {integrity: sha512-oHXoKalD7Crn5wQpYMSD7nA3ZLiA1fL7Cdm3mRWAgzKvoERk76HiXvFzKCtkHKr9ynlJG4NkbvySkN5dyn0zjg==}
+
+  '@math.gl/tasks@5.0.7':
+    resolution: {integrity: sha512-Bbc5lB4RT6zaHVRy0W3hG4Fw0CuZEeo18CHA/6jSdK/DfcFPuesUmfwDDhyDlyGy7GZpP3hWn1Y6fi35ps3R0A==}
 
   '@napi-rs/wasm-runtime@0.2.4':
     resolution: {integrity: sha512-9zESzOO5aDByvhIAsOy9TbpZ0Ur2AJbUI7UT73kcUTS2mxAMHOBaa1st/jAymNoCtvrit99kkzT1FZuXVcgfIQ==}
@@ -1783,8 +1815,23 @@ packages:
     resolution: {integrity: sha512-y+vH7QE8ycjoa0bWciFg7OpFcipUuem1ujhrdLtq1gByKwfbC7bPeKsiny9e0urg93DqwGcHey+bGRKCnF1nZQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@vis.gl/react-mapbox@8.1.3':
-    resolution: {integrity: sha512-96sCSl8BKoTLn2xMWlkjlR9GA5URM2t5Ln386t8pNVsoINsUXxweyuJ+gJlDe0GgAIOttXreU/1fK9AfrD28NA==}
+  '@vis.gl/react-fiber@1.0.0-alpha.3':
+    resolution: {integrity: sha512-8OVJJWsRHLD53zI8pcajTRNvzKKcH5J9KugBi/GEH/ATcvaNc1NarqgtKGsLHV9WrWtzlrVSXKd7FBgjkCiIhA==}
+    peerDependencies:
+      its-fine: '*'
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-reconciler: '*'
+    peerDependenciesMeta:
+      its-fine:
+        optional: true
+      react-dom:
+        optional: true
+      react-reconciler:
+        optional: true
+
+  '@vis.gl/react-mapbox@8.2.0':
+    resolution: {integrity: sha512-YffolwEpaj5Y/ITUPGLyukj2x+StWNYuFgX3rMZkrPz3+IJoyLBXn0jUpM/qeWx9cLXdOcn9DuddQfoMaW1ctA==}
     peerDependencies:
       mapbox-gl: '>=3.5.0'
       react: '>=16.3.0'
@@ -1793,8 +1840,8 @@ packages:
       mapbox-gl:
         optional: true
 
-  '@vis.gl/react-maplibre@8.1.3':
-    resolution: {integrity: sha512-5Ntvp8YP94SBRaJXLolw6Q57CtrPdWYxdCIo+JeI63hM9BPEJ1efLcPgfSAAUhzXanDeorTE91GsZAgoXbnB3g==}
+  '@vis.gl/react-maplibre@8.2.0':
+    resolution: {integrity: sha512-Hmn1V4W2xoJGnsoaDxglFoDRkatA1fJisF9VyedpQ0GjuQQDlhwSZcDQzQ0jNnsjTLxZJr1mGR2+qEmtXuzB9Q==}
     peerDependencies:
       maplibre-gl: '>=4.0.0'
       react: '>=16.3.0'
@@ -3904,8 +3951,8 @@ packages:
   react-is@18.3.1:
     resolution: {integrity: sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==}
 
-  react-map-gl@8.1.3:
-    resolution: {integrity: sha512-i8ExMBodZ5waBlnnXhPHfubf1mSQrzVBKsp9LUSWIAQjOuUhI4Dv962rzE2QfI7n5oywunldQlxcW1Mjy8rp7w==}
+  react-map-gl@8.2.0:
+    resolution: {integrity: sha512-6wiFaDGpcGw1PhWlqHoR0a0lPTTVRrwlyN/hG5WZL+hNFpdbWLgjJzF7PKA78KQIYVK1sIyu+QaweUI1mpKQTg==}
     peerDependencies:
       mapbox-gl: '>=1.13.0'
       maplibre-gl: '>=1.13.0'
@@ -4536,6 +4583,11 @@ packages:
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
 
+  use-sync-external-store@1.7.0:
+    resolution: {integrity: sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
@@ -4882,17 +4934,17 @@ snapshots:
 
   '@blazediff/core@1.9.1': {}
 
-  '@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0)':
+  '@deck.gl/core@10.0.0(apache-arrow@21.1.0)':
     dependencies:
-      '@loaders.gl/core': 5.0.5
-      '@loaders.gl/images': 5.0.5(@loaders.gl/core@5.0.5)(apache-arrow@21.1.0)
-      '@luma.gl/core': 10.0.0(apache-arrow@21.1.0)
-      '@luma.gl/engine': 10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)
-      '@luma.gl/graph': 10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)
-      '@luma.gl/shaders': 10.0.0(apache-arrow@21.1.0)
+      '@loaders.gl/core': 5.0.11
+      '@loaders.gl/images': 5.0.11(@loaders.gl/core@5.0.11)(apache-arrow@21.1.0)
+      '@luma.gl/core': 10.0.7(apache-arrow@21.1.0)
+      '@luma.gl/engine': 10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+      '@luma.gl/graph': 10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+      '@luma.gl/shaders': 10.0.7(apache-arrow@21.1.0)
       '@math.gl/core': 5.0.6(apache-arrow@21.1.0)
       '@math.gl/earth': 5.0.6(apache-arrow@21.1.0)
-      '@math.gl/geospatial': 5.0.6(apache-arrow@21.1.0)
+      '@math.gl/geospatial': 5.0.7(apache-arrow@21.1.0)
       '@math.gl/sql': 5.0.6(apache-arrow@21.1.0)
       '@types/offscreencanvas': 2019.7.3
       gl-matrix: 3.4.4
@@ -4902,66 +4954,69 @@ snapshots:
       apache-arrow: 21.1.0
     transitivePeerDependencies:
       - '@75lb/nature'
+      - ml-matrix
       - sharp
       - texture-compressor
 
-  '@deck.gl/extensions@10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/engine@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)':
+  '@deck.gl/extensions@10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/engine@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)':
     dependencies:
-      '@deck.gl/core': 10.0.0-alpha.3(apache-arrow@21.1.0)
-      '@luma.gl/core': 10.0.0(apache-arrow@21.1.0)
-      '@luma.gl/engine': 10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)
-      '@luma.gl/shaders': 10.0.0(apache-arrow@21.1.0)
+      '@deck.gl/core': 10.0.0(apache-arrow@21.1.0)
+      '@luma.gl/core': 10.0.7(apache-arrow@21.1.0)
+      '@luma.gl/engine': 10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+      '@luma.gl/shaders': 10.0.7(apache-arrow@21.1.0)
       '@math.gl/core': 5.0.6(apache-arrow@21.1.0)
     transitivePeerDependencies:
       - apache-arrow
 
-  '@deck.gl/layers@10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@loaders.gl/core@5.0.5)(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/engine@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)':
+  '@deck.gl/layers@10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@loaders.gl/core@5.0.11)(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/engine@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)':
     dependencies:
-      '@deck.gl/core': 10.0.0-alpha.3(apache-arrow@21.1.0)
-      '@loaders.gl/core': 5.0.5
-      '@loaders.gl/images': 5.0.5(@loaders.gl/core@5.0.5)(apache-arrow@21.1.0)
-      '@luma.gl/core': 10.0.0(apache-arrow@21.1.0)
-      '@luma.gl/engine': 10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)
-      '@luma.gl/graph': 10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)
-      '@luma.gl/shaders': 10.0.0(apache-arrow@21.1.0)
+      '@deck.gl/core': 10.0.0(apache-arrow@21.1.0)
+      '@loaders.gl/core': 5.0.11
+      '@loaders.gl/images': 5.0.11(@loaders.gl/core@5.0.11)(apache-arrow@21.1.0)
+      '@luma.gl/core': 10.0.7(apache-arrow@21.1.0)
+      '@luma.gl/engine': 10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+      '@luma.gl/graph': 10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+      '@luma.gl/shaders': 10.0.7(apache-arrow@21.1.0)
       '@math.gl/core': 5.0.6(apache-arrow@21.1.0)
       '@math.gl/geometry': 5.0.6(apache-arrow@21.1.0)
-      '@math.gl/geospatial': 5.0.6(apache-arrow@21.1.0)
+      '@math.gl/geospatial': 5.0.7(apache-arrow@21.1.0)
       '@types/geojson': 7946.0.16
       earcut: 2.2.4
     transitivePeerDependencies:
       - apache-arrow
+      - ml-matrix
       - texture-compressor
 
-  '@deck.gl/maplibre@10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)(maplibre-gl@6.16.0)':
+  '@deck.gl/maplibre@10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)(maplibre-gl@6.16.0)':
     dependencies:
-      '@deck.gl/core': 10.0.0-alpha.3(apache-arrow@21.1.0)
-      '@luma.gl/core': 10.0.0(apache-arrow@21.1.0)
+      '@deck.gl/core': 10.0.0(apache-arrow@21.1.0)
+      '@luma.gl/core': 10.0.7(apache-arrow@21.1.0)
       '@math.gl/core': 5.0.6(apache-arrow@21.1.0)
       maplibre-gl: 6.16.0
     transitivePeerDependencies:
       - apache-arrow
 
-  '@deck.gl/react@10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@deck.gl/layers@10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@loaders.gl/core@5.0.5)(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/engine@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0))(@deck.gl/maplibre@10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)(maplibre-gl@6.16.0))(@deck.gl/widgets@10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0)))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
+  '@deck.gl/react@10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@deck.gl/layers@10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@loaders.gl/core@5.0.11)(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/engine@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0))(@deck.gl/maplibre@10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)(maplibre-gl@6.16.0))(@deck.gl/widgets@10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0)))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
     dependencies:
-      '@deck.gl/core': 10.0.0-alpha.3(apache-arrow@21.1.0)
-      '@deck.gl/widgets': 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0))
+      '@deck.gl/core': 10.0.0(apache-arrow@21.1.0)
+      '@vis.gl/react-fiber': 1.0.0-alpha.3(its-fine@2.1.1(@types/react@19.2.14)(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react-reconciler@0.33.0(react@19.2.5))(react@19.2.5)
       client-only: 0.0.1
       its-fine: 2.1.1(@types/react@19.2.14)(react@19.2.5)
       react: 19.2.5
       react-dom: 19.2.5(react@19.2.5)
       react-reconciler: 0.33.0(react@19.2.5)
     optionalDependencies:
-      '@deck.gl/layers': 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@loaders.gl/core@5.0.5)(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/engine@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
-      '@deck.gl/maplibre': 10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)(maplibre-gl@6.16.0)
+      '@deck.gl/layers': 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@loaders.gl/core@5.0.11)(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/engine@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+      '@deck.gl/maplibre': 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)(maplibre-gl@6.16.0)
+      '@deck.gl/widgets': 10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0))
     transitivePeerDependencies:
       - '@types/react'
 
-  '@deck.gl/widgets@10.0.0-alpha.3(@deck.gl/core@10.0.0-alpha.3(apache-arrow@21.1.0))(@luma.gl/core@10.0.0(apache-arrow@21.1.0))':
+  '@deck.gl/widgets@10.0.0(@deck.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/core@10.0.7(apache-arrow@21.1.0))':
     dependencies:
-      '@deck.gl/core': 10.0.0-alpha.3(apache-arrow@21.1.0)
+      '@deck.gl/core': 10.0.0(apache-arrow@21.1.0)
       '@floating-ui/dom': 1.7.6
-      '@luma.gl/core': 10.0.0(apache-arrow@21.1.0)
+      '@luma.gl/core': 10.0.7(apache-arrow@21.1.0)
       preact: 10.29.1
       probe.gl: 5.0.0
 
@@ -5221,18 +5276,18 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.1
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@loaders.gl/compression@5.0.5(@loaders.gl/core@5.0.5)':
+  '@loaders.gl/compression@5.0.11(@loaders.gl/core@5.0.11)':
     dependencies:
-      '@loaders.gl/core': 5.0.5
+      '@loaders.gl/core': 5.0.11
       compress-utils: 0.12.4
 
-  '@loaders.gl/core@5.0.5':
+  '@loaders.gl/core@5.0.11':
     dependencies:
-      '@math.gl/core': 5.0.6(apache-arrow@21.1.0)
-      '@math.gl/geometry': 5.0.6(apache-arrow@21.1.0)
-      '@math.gl/geospatial': 5.0.6(apache-arrow@21.1.0)
-      '@math.gl/sql': 5.0.6(apache-arrow@21.1.0)
-      '@math.gl/tasks': 5.0.6
+      '@math.gl/core': 5.0.7(apache-arrow@21.1.0)
+      '@math.gl/geometry': 5.0.7(apache-arrow@21.1.0)
+      '@math.gl/geospatial': 5.0.7(apache-arrow@21.1.0)
+      '@math.gl/sql': 5.0.7(apache-arrow@21.1.0)
+      '@math.gl/tasks': 5.0.7
       '@types/geojson': 7946.0.16
       apache-arrow: 21.1.0
       probe.gl: 5.0.0
@@ -5240,25 +5295,25 @@ snapshots:
     transitivePeerDependencies:
       - '@75lb/nature'
 
-  '@loaders.gl/documents@5.0.5(@loaders.gl/core@5.0.5)':
+  '@loaders.gl/documents@5.0.11(@loaders.gl/core@5.0.11)':
     dependencies:
-      '@loaders.gl/core': 5.0.5
+      '@loaders.gl/core': 5.0.11
 
-  '@loaders.gl/images@5.0.5(@loaders.gl/core@5.0.5)(apache-arrow@21.1.0)':
+  '@loaders.gl/images@5.0.11(@loaders.gl/core@5.0.11)(apache-arrow@21.1.0)':
     dependencies:
-      '@loaders.gl/core': 5.0.5
-      '@math.gl/core': 5.0.6(apache-arrow@21.1.0)
+      '@loaders.gl/core': 5.0.11
+      '@math.gl/core': 5.0.7(apache-arrow@21.1.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - apache-arrow
 
-  '@loaders.gl/tables@5.0.5(@loaders.gl/core@5.0.5)':
+  '@loaders.gl/tables@5.0.11(@loaders.gl/core@5.0.11)':
     dependencies:
-      '@loaders.gl/compression': 5.0.5(@loaders.gl/core@5.0.5)
-      '@loaders.gl/core': 5.0.5
-      '@loaders.gl/documents': 5.0.5(@loaders.gl/core@5.0.5)
-      '@math.gl/core': 5.0.6(apache-arrow@21.1.0)
-      '@math.gl/geospatial': 5.0.6(apache-arrow@21.1.0)
+      '@loaders.gl/compression': 5.0.11(@loaders.gl/core@5.0.11)
+      '@loaders.gl/core': 5.0.11
+      '@loaders.gl/documents': 5.0.11(@loaders.gl/core@5.0.11)
+      '@math.gl/core': 5.0.7(apache-arrow@21.1.0)
+      '@math.gl/geospatial': 5.0.7(apache-arrow@21.1.0)
       apache-arrow: 21.1.0
       probe.gl: 5.0.0
     transitivePeerDependencies:
@@ -5271,9 +5326,9 @@ snapshots:
       - snappyjs
       - zstd-codec
 
-  '@luma.gl/core@10.0.0(apache-arrow@21.1.0)':
+  '@luma.gl/core@10.0.7(apache-arrow@21.1.0)':
     dependencies:
-      '@luma.gl/shaders': 10.0.0(apache-arrow@21.1.0)
+      '@luma.gl/shaders': 10.0.7(apache-arrow@21.1.0)
       '@math.gl/core': 5.0.6(apache-arrow@21.1.0)
       '@types/offscreencanvas': 2019.7.3
       '@webgpu/types': 0.1.74
@@ -5281,31 +5336,33 @@ snapshots:
     transitivePeerDependencies:
       - apache-arrow
 
-  '@luma.gl/engine@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)':
+  '@luma.gl/engine@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)':
     dependencies:
-      '@luma.gl/core': 10.0.0(apache-arrow@21.1.0)
-      '@luma.gl/graph': 10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)
-      '@luma.gl/shaders': 10.0.0(apache-arrow@21.1.0)
+      '@luma.gl/core': 10.0.7(apache-arrow@21.1.0)
+      '@luma.gl/graph': 10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)
+      '@luma.gl/shaders': 10.0.7(apache-arrow@21.1.0)
       '@mapbox/tiny-sdf': 2.3.0
       '@math.gl/core': 5.0.6(apache-arrow@21.1.0)
       '@math.gl/geometry': 5.0.6(apache-arrow@21.1.0)
       probe.gl: 5.0.0
     optionalDependencies:
       apache-arrow: 21.1.0
+    transitivePeerDependencies:
+      - ml-matrix
 
-  '@luma.gl/graph@10.0.0(@luma.gl/core@10.0.0(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.0(apache-arrow@21.1.0))(apache-arrow@21.1.0)':
+  '@luma.gl/graph@10.0.7(@luma.gl/core@10.0.7(apache-arrow@21.1.0))(@luma.gl/shaders@10.0.7(apache-arrow@21.1.0))(apache-arrow@21.1.0)':
     dependencies:
-      '@luma.gl/core': 10.0.0(apache-arrow@21.1.0)
-      '@luma.gl/shaders': 10.0.0(apache-arrow@21.1.0)
+      '@luma.gl/core': 10.0.7(apache-arrow@21.1.0)
+      '@luma.gl/shaders': 10.0.7(apache-arrow@21.1.0)
       '@math.gl/core': 5.0.6(apache-arrow@21.1.0)
       '@math.gl/geometry': 5.0.6(apache-arrow@21.1.0)
-      '@math.gl/geospatial': 5.0.6(apache-arrow@21.1.0)
+      '@math.gl/geospatial': 5.0.7(apache-arrow@21.1.0)
       '@math.gl/sql': 5.0.6(apache-arrow@21.1.0)
       probe.gl: 5.0.0
     optionalDependencies:
       apache-arrow: 21.1.0
 
-  '@luma.gl/shaders@10.0.0(apache-arrow@21.1.0)':
+  '@luma.gl/shaders@10.0.7(apache-arrow@21.1.0)':
     dependencies:
       '@math.gl/core': 5.0.6(apache-arrow@21.1.0)
     transitivePeerDependencies:
@@ -5367,6 +5424,12 @@ snapshots:
     optionalDependencies:
       apache-arrow: 21.1.0
 
+  '@math.gl/core@5.0.7(apache-arrow@21.1.0)':
+    dependencies:
+      '@math.gl/tasks': 5.0.7
+    optionalDependencies:
+      apache-arrow: 21.1.0
+
   '@math.gl/earth@5.0.6(apache-arrow@21.1.0)':
     dependencies:
       '@math.gl/core': 5.0.6(apache-arrow@21.1.0)
@@ -5383,13 +5446,22 @@ snapshots:
     optionalDependencies:
       apache-arrow: 21.1.0
 
-  '@math.gl/geospatial@5.0.6(apache-arrow@21.1.0)':
+  '@math.gl/geometry@5.0.7(apache-arrow@21.1.0)':
+    dependencies:
+      '@math.gl/core': 5.0.7(apache-arrow@21.1.0)
+      cdt2d: 1.0.0
+      robust-predicates: 3.0.3
+      splaytree: 3.2.4
+    optionalDependencies:
+      apache-arrow: 21.1.0
+
+  '@math.gl/geospatial@5.0.7(apache-arrow@21.1.0)':
     dependencies:
       '@mapbox/martini': 0.2.0
-      '@math.gl/core': 5.0.6(apache-arrow@21.1.0)
-      '@math.gl/geometry': 5.0.6(apache-arrow@21.1.0)
-      '@math.gl/sql': 5.0.6(apache-arrow@21.1.0)
-      '@math.gl/tasks': 5.0.6
+      '@math.gl/core': 5.0.7(apache-arrow@21.1.0)
+      '@math.gl/geometry': 5.0.7(apache-arrow@21.1.0)
+      '@math.gl/sql': 5.0.7(apache-arrow@21.1.0)
+      '@math.gl/tasks': 5.0.7
       cdt2d: 1.0.0
       robust-predicates: 3.0.3
     optionalDependencies:
@@ -5403,7 +5475,17 @@ snapshots:
     optionalDependencies:
       apache-arrow: 21.1.0
 
+  '@math.gl/sql@5.0.7(apache-arrow@21.1.0)':
+    dependencies:
+      '@math.gl/core': 5.0.7(apache-arrow@21.1.0)
+      '@math.gl/geometry': 5.0.7(apache-arrow@21.1.0)
+      '@math.gl/tasks': 5.0.7
+    optionalDependencies:
+      apache-arrow: 21.1.0
+
   '@math.gl/tasks@5.0.6': {}
+
+  '@math.gl/tasks@5.0.7': {}
 
   '@napi-rs/wasm-runtime@0.2.4':
     dependencies:
@@ -6084,18 +6166,36 @@ snapshots:
       '@typescript-eslint/types': 8.58.1
       eslint-visitor-keys: 5.0.1
 
-  '@vis.gl/react-mapbox@8.1.3(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
+  '@vis.gl/react-fiber@1.0.0-alpha.3(its-fine@2.1.1(@types/react@19.2.14)(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react-reconciler@0.33.0(react@19.2.5))(react@19.2.5)':
     dependencies:
+      client-only: 0.0.1
+      react: 19.2.5
+      use-sync-external-store: 1.7.0(react@19.2.5)
+    optionalDependencies:
+      its-fine: 2.1.1(@types/react@19.2.14)(react@19.2.5)
+      react-dom: 19.2.5(react@19.2.5)
+      react-reconciler: 0.33.0(react@19.2.5)
+
+  '@vis.gl/react-mapbox@8.2.0(its-fine@2.1.1(@types/react@19.2.14)(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react-reconciler@0.33.0(react@19.2.5))(react@19.2.5)':
+    dependencies:
+      '@vis.gl/react-fiber': 1.0.0-alpha.3(its-fine@2.1.1(@types/react@19.2.14)(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react-reconciler@0.33.0(react@19.2.5))(react@19.2.5)
       react: 19.2.5
       react-dom: 19.2.5(react@19.2.5)
+    transitivePeerDependencies:
+      - its-fine
+      - react-reconciler
 
-  '@vis.gl/react-maplibre@8.1.3(maplibre-gl@6.16.0)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
+  '@vis.gl/react-maplibre@8.2.0(its-fine@2.1.1(@types/react@19.2.14)(react@19.2.5))(maplibre-gl@6.16.0)(react-dom@19.2.5(react@19.2.5))(react-reconciler@0.33.0(react@19.2.5))(react@19.2.5)':
     dependencies:
       '@maplibre/maplibre-gl-style-spec': 19.3.1
+      '@vis.gl/react-fiber': 1.0.0-alpha.3(its-fine@2.1.1(@types/react@19.2.14)(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react-reconciler@0.33.0(react@19.2.5))(react@19.2.5)
       react: 19.2.5
       react-dom: 19.2.5(react@19.2.5)
     optionalDependencies:
       maplibre-gl: 6.16.0
+    transitivePeerDependencies:
+      - its-fine
+      - react-reconciler
 
   '@vitejs/plugin-react@6.0.1(vite@8.3.5(@types/node@24.12.2)(terser@5.51.2)(yaml@2.9.0))':
     dependencies:
@@ -8361,14 +8461,17 @@ snapshots:
 
   react-is@18.3.1: {}
 
-  react-map-gl@8.1.3(maplibre-gl@6.16.0)(react-dom@19.2.5(react@19.2.5))(react@19.2.5):
+  react-map-gl@8.2.0(its-fine@2.1.1(@types/react@19.2.14)(react@19.2.5))(maplibre-gl@6.16.0)(react-dom@19.2.5(react@19.2.5))(react-reconciler@0.33.0(react@19.2.5))(react@19.2.5):
     dependencies:
-      '@vis.gl/react-mapbox': 8.1.3(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
-      '@vis.gl/react-maplibre': 8.1.3(maplibre-gl@6.16.0)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+      '@vis.gl/react-mapbox': 8.2.0(its-fine@2.1.1(@types/react@19.2.14)(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react-reconciler@0.33.0(react@19.2.5))(react@19.2.5)
+      '@vis.gl/react-maplibre': 8.2.0(its-fine@2.1.1(@types/react@19.2.14)(react@19.2.5))(maplibre-gl@6.16.0)(react-dom@19.2.5(react@19.2.5))(react-reconciler@0.33.0(react@19.2.5))(react@19.2.5)
       react: 19.2.5
       react-dom: 19.2.5(react@19.2.5)
     optionalDependencies:
       maplibre-gl: 6.16.0
+    transitivePeerDependencies:
+      - its-fine
+      - react-reconciler
 
   react-reconciler@0.33.0(react@19.2.5):
     dependencies:
@@ -9021,6 +9124,10 @@ snapshots:
   uri-js@4.4.1:
     dependencies:
       punycode: 2.1.1
+
+  use-sync-external-store@1.7.0(react@19.2.5):
+    dependencies:
+      react: 19.2.5
 
   util-deprecate@1.0.2: {}
 

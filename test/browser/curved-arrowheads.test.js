@@ -1,4 +1,4 @@
-import {_GlobeView as GlobeView, MapView} from '@deck.gl/core';
+import {GlobeView, MapView} from '@deck.gl/core';
 import {CurvedFlowLinesLayer} from '@flowmap.gl/layers';
 import {assert, describe, test} from 'vitest';
 import {captureLayers, setupDeck} from './helpers.js';

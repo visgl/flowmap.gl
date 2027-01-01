@@ -1,4 +1,4 @@
-import {MapView, _GlobeView as GlobeView} from '@deck.gl/core';
+import {MapView, GlobeView} from '@deck.gl/core';
 import {
   FlowmapLayer,
   FlowLinesLayer,
@@ -264,35 +264,35 @@ test('defaults, live blending changes and fading restore normal output', async (
   }
 });
 
-test('explicit depth parameters override non-accumulating defaults', async () => {
-  const flowModelParameters = () =>
-    deck.layerManager
-      .getLayers()
-      .filter((layer) => layer.id.endsWith('flow-lines'))
-      .map((layer) => layer.state.model.parameters);
-  for (const [parameters, expected] of [
-    [undefined, ['always', false]],
-    [
-      {depthCompare: 'less-equal', depthWriteEnabled: true},
-      ['less-equal', true],
-    ],
-  ]) {
-    await capture([
-      makeLayer('depth', {blendingMode: 'non-accumulating', parameters}),
-    ]);
-    const models = flowModelParameters();
-    assert(models.length > 0, 'Flow line sublayer not found');
-    for (const p of models) {
-      assert(
-        p.depthCompare === expected[0] &&
-          p.depthWriteEnabled === expected[1] &&
-          p.blendColorOperation === 'max',
-        `Depth parameters ${JSON.stringify(parameters)} resolved to ` +
-          `${p.depthCompare}/${p.depthWriteEnabled}/${p.blendColorOperation}`,
-      );
+test.each([
+  ['normal', undefined],
+  ['non-accumulating', 'max'],
+])(
+  'flows draw without depth testing unless overridden (%s)',
+  async (blendingMode, blendColorOperation) => {
+    for (const [parameters, expected] of [
+      [undefined, ['always', false]],
+      [
+        {depthCompare: 'less-equal', depthWriteEnabled: true},
+        ['less-equal', true],
+      ],
+    ]) {
+      await capture([makeLayer('depth', {blendingMode, parameters})]);
+      const {model} = deck.layerManager
+        .getLayers()
+        .find((layer) => layer.id.endsWith('flow-lines')).state;
+      const draw = vi.spyOn(model, 'draw').mockClear();
+      deck.redraw('depth');
+      assert(draw.mock.calls.length > 0, 'Flow lines were not drawn');
+      for (const [, {pipelineParameters: p}] of draw.mock.calls) {
+        assert.deepEqual(
+          [p.depthCompare, p.depthWriteEnabled, p.blendColorOperation],
+          [...expected, blendColorOperation],
+        );
+      }
     }
-  }
-});
+  },
+);
 
 // A 256px-wide world fits twice in this 480px canvas.
 test.each([false, true])(

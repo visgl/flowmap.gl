@@ -1,4 +1,4 @@
-import {_GlobeView as GlobeView, MapView} from '@deck.gl/core';
+import {GlobeView, MapView} from '@deck.gl/core';
 import {
   FlowmapLayer,
   FlowLinesLayer,

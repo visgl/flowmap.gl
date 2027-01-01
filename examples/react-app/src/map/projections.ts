@@ -65,7 +65,7 @@ function worldOutline(south = -90): [number, number][] {
 
 /**
  * Planar projections rendered with deck.gl's experimental CustomProjectionView.
- * Tiled basemaps are not supported there, so the demo draws Natural Earth land.
+ * MapLibre cannot draw them, so the demo draws Natural Earth land instead.
  */
 export const CUSTOM_PROJECTIONS: Partial<
   Record<ProjectionName, CustomProjection>
@@ -93,7 +93,7 @@ export const CUSTOM_PROJECTIONS: Partial<
     initialViewState: {center: [0, 90, 0], zoom: 1},
   },
   // Swiss CH1903+ / LV95 (EPSG:2056): oblique Mercator on the Bessel ellipsoid.
-  // math.gl does not resolve EPSG codes without a registry, so use PROJ syntax.
+  // math.gl does not resolve this EPSG code without a registry, so use PROJ syntax.
   'swiss-lv95': {
     basemap: 'regional',
     crs:

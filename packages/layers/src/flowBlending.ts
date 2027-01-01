@@ -1,7 +1,13 @@
 import {picking, type Effect} from '@deck.gl/core';
 import type {ShaderModule} from '@luma.gl/shaders';
-import type {Model} from '@luma.gl/engine';
+import type {Model, ModelDrawOptions} from '@luma.gl/engine';
 import type {Parameters} from '@luma.gl/core';
+
+/** Flow geometry is coplanar: draw in order, and prevent z-fighting when pitched. */
+export const NO_DEPTH_TEST = {
+  depthCompare: 'always',
+  depthWriteEnabled: false,
+} as const satisfies Parameters;
 
 export type BlendingMode = 'normal' | 'non-accumulating';
 
@@ -32,7 +38,7 @@ export function getFlowBlendParameters({
     : {};
 }
 
-/** Deck resets model parameters before every draw, including picking. Derive
+/** Returns deck.gl's options for this draw with the blending mode applied. Derive
  * these here rather than in props so layer.clone({blendingMode: 'normal'})
  * cannot inherit stale min/max parameters. Picking owns its encoding factors.
  *
@@ -40,20 +46,27 @@ export function getFlowBlendParameters({
  * layer parameters win. The blend equations define the mode and always apply. */
 export function applyFlowBlending(
   model: Model,
+  drawOptions: ModelDrawOptions = {},
   props: FlowBlendingProps,
   pickingActive: boolean,
-) {
+): ModelDrawOptions {
   model.shaderInputs.setProps({flowBlending: getFlowBlendingUniforms(props)});
-  if (props.blendingMode === 'non-accumulating' && !pickingActive) {
-    const {depthCompare = 'always', depthWriteEnabled = false} =
-      props.parameters ?? {};
-    model.setParameters({
-      ...model.parameters,
+  if (props.blendingMode !== 'non-accumulating' || pickingActive) {
+    return drawOptions;
+  }
+  const {depthCompare, depthWriteEnabled} = {
+    ...NO_DEPTH_TEST,
+    ...props.parameters,
+  };
+  return {
+    ...drawOptions,
+    pipelineParameters: {
+      ...drawOptions.pipelineParameters,
       depthCompare,
       depthWriteEnabled,
       ...getFlowBlendParameters(props),
-    });
-  }
+    },
+  };
 }
 
 export function getFlowBlendingUniforms(props: FlowBlendingProps) {

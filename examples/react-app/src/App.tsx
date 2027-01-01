@@ -102,7 +102,9 @@ function App() {
               setGlobeViewState(camera);
               const projection = CUSTOM_PROJECTIONS[config.projection];
               setCustomViewState(
-                projection?.basemap === 'regional'
+                // Leaving a regional dataset also leaves its projection.
+                projection?.basemap === 'regional' &&
+                  projection.dataset === config.dataset
                   ? getProjectionViewState(
                       projection,
                       globalThis.innerWidth,
@@ -285,7 +287,6 @@ function App() {
       {customProjection ? (
         <ProjectedCanvas
           projection={customProjection}
-          blendingMode={config.blendingMode}
           darkMode={config.darkMode}
           viewState={customViewState}
           onViewStateChange={(viewState) => {

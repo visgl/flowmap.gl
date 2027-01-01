@@ -52,6 +52,8 @@ fetchData().then((data) => {
   });
 
   const deck = new Deck({
+    // Flowmap layers are written in GLSL, but deck.gl prefers WebGPU.
+    deviceProps: {type: 'webgl'},
     canvas: globalThis.document.getElementById('deck-canvas'),
     width: '100%',
     height: '100%',

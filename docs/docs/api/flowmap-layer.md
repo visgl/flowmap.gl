@@ -387,6 +387,7 @@ projected map plane.
 import {_CustomProjectionView as CustomProjectionView} from '@deck.gl/core';
 
 new Deck({
+  deviceProps: {type: 'webgl'},
   views: new CustomProjectionView({
     crs: '+proj=eqearth +lon_0=0 +datum=WGS84 +units=m',
     controller: true,
@@ -413,9 +414,9 @@ new Deck({
   inverting the projection over a padded grid of screen samples. When the
   projection's domain edge or a pole is visible, the bounds conservatively widen
   (up to the whole world).
-- **Regional projections** work the same way. Give math.gl a PROJ definition:
-  EPSG codes are not resolved without a registry. For example, Swiss CH1903+ /
-  LV95 (EPSG:2056), including its datum shift from WGS84:
+- **Regional projections** work the same way. Give math.gl a PROJ definition: only
+  some EPSG codes, such as UTM zones, resolve without a registry. For example,
+  Swiss CH1903+ / LV95 (EPSG:2056), including its datum shift from WGS84:
 
   ```typescript
   const SWISS_LV95 =
@@ -427,10 +428,10 @@ new Deck({
   `CustomProjectionView` zoom is based on ground distance (512 common units per
   Earth circumference at zoom 0), not on Web Mercator, so fit a region with
   ground distances rather than `getViewStateForLocations`.
-- **Blending.** A `CustomProjectionView` cannot be interleaved with a basemap,
-  so with `blendingMode: 'non-accumulating'` follow the
-  [separate canvas](#separate-canvases) setup. Without it, flows outside the
-  vector basemap's polygons are drawn black.
+- **Blending.** `blendingMode: 'non-accumulating'` needs an opaque destination.
+  When the basemap layers are in the same view, clear it to the color around the
+  map, for example with `clear: true, clearColor: [10, 10, 20, 255]`. Without it,
+  flows outside the basemap's polygons are drawn black.
 - **Changing the CRS** of a `CustomProjectionView` at runtime refreshes the projected
   positions without recreating the layer. As deck.gl requires, use a different
   layer `id` when moving a layer between `MapView`/`GlobeView` and
@@ -446,9 +447,9 @@ Limitations:
 - Endpoints must be inside the projection's valid domain. Positions that the CRS
   cannot convert (for example the antipodal point of a stereographic projection)
   are not drawn correctly; filter such locations out beforehand.
-- Tiled basemaps (MapLibre, Mapbox, `TileLayer`, `MVTLayer`) are not supported by
-  `CustomProjectionView`. Use vector layers such as `GeoJsonLayer` for a basemap,
-  as in the React example.
+- MapLibre and Mapbox basemaps cannot follow a `CustomProjectionView`. Draw the
+  basemap with deck.gl layers such as `GeoJsonLayer`, as in the React example, or
+  `TileLayer` and `MVTLayer`.
 
 #### `viewId`
 
