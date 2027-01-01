@@ -19,15 +19,15 @@ npm install @flowmap.gl/layers @flowmap.gl/data deck.gl@9 @deck.gl/react@9 react
 ```tsx
 import {useState, useEffect} from 'react';
 import DeckGL from '@deck.gl/react';
-import {Map} from 'react-map-gl';
+import {Map} from 'react-map-gl/mapbox';
 import {FlowmapLayer} from '@flowmap.gl/layers';
-import {getViewStateForLocations} from '@flowmap.gl/data';
+import {getViewStateForLocations, type ViewState} from '@flowmap.gl/data';
 import 'mapbox-gl/dist/mapbox-gl.css';
 
 const MAPBOX_TOKEN = 'your-mapbox-token';
 
 function App() {
-  const [viewState, setViewState] = useState({
+  const [viewState, setViewState] = useState<ViewState>({
     longitude: -95,
     latitude: 39,
     zoom: 4,
@@ -64,7 +64,7 @@ function App() {
   return (
     <DeckGL
       viewState={viewState}
-      onViewStateChange={({viewState}) => setViewState(viewState)}
+      onViewStateChange={({viewState}) => setViewState(viewState as ViewState)}
       controller={true}
       layers={layers}
     >
@@ -213,23 +213,27 @@ Here's a full example with UI controls for common settings:
 ```tsx
 import {useState, useEffect, useMemo} from 'react';
 import DeckGL from '@deck.gl/react';
-import {Map} from 'react-map-gl';
+import {Map} from 'react-map-gl/mapbox';
 import {FlowmapLayer, PickingType} from '@flowmap.gl/layers';
-import {getViewStateForLocations} from '@flowmap.gl/data';
+import {
+  getViewStateForLocations,
+  type FlowLinesRenderingMode,
+  type ViewState,
+} from '@flowmap.gl/data';
 import 'mapbox-gl/dist/mapbox-gl.css';
 
 const MAPBOX_TOKEN = 'your-mapbox-token';
 
 function App() {
-  const [viewState, setViewState] = useState(null);
-  const [data, setData] = useState(null);
-  const [tooltip, setTooltip] = useState(null);
+  const [viewState, setViewState] = useState<ViewState | null>(null);
+  const [data, setData] = useState<any>(null);
+  const [tooltip, setTooltip] = useState<any>(null);
 
   // Settings
   const [darkMode, setDarkMode] = useState(true);
   const [colorScheme, setColorScheme] = useState('Teal');
   const [flowLinesRenderingMode, setFlowLinesRenderingMode] =
-    useState('straight');
+    useState<FlowLinesRenderingMode>('straight');
   const [clusteringEnabled, setClusteringEnabled] = useState(true);
 
   useEffect(() => {
@@ -293,7 +297,7 @@ function App() {
       <DeckGL
         viewState={viewState}
         onViewStateChange={({viewState}) => {
-          setViewState(viewState);
+          setViewState(viewState as ViewState);
           setTooltip(null);
         }}
         controller={true}
@@ -333,7 +337,11 @@ function App() {
           Flow Lines:{' '}
           <select
             value={flowLinesRenderingMode}
-            onChange={(e) => setFlowLinesRenderingMode(e.target.value)}
+            onChange={(e) =>
+              setFlowLinesRenderingMode(
+                e.target.value as FlowLinesRenderingMode,
+              )
+            }
           >
             <option value="straight">Straight</option>
             <option value="animated-straight">Animated Straight</option>

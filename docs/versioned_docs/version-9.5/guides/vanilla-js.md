@@ -395,4 +395,4 @@ module.exports = {
 
 ## Complete Example Repository
 
-See the [vite-app example](https://github.com/visgl/flowmap.gl/tree/main/examples/vite-app) for a complete working setup.
+See the [vite-app example](https://github.com/visgl/flowmap.gl/tree/v9.5.0/examples/vite-app) for a complete working setup.

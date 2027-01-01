@@ -452,7 +452,7 @@ Add reactive controls using Svelte's built-in reactivity:
 
 ## Complete Example Repository
 
-See the [svelte-app example](https://github.com/visgl/flowmap.gl/tree/main/examples/svelte-app) for a complete working setup.
+See the [svelte-app example](https://github.com/visgl/flowmap.gl/tree/v9.5.0/examples/svelte-app) for a complete working setup.
 
 ## SvelteKit
 
