@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {Layer, picking, project32} from '@deck.gl/core';
+import {Layer, picking, project32, type LayerDrawOptions} from '@deck.gl/core';
 import {FlowLinesLayerAttributes, RGBA} from '@flowmap.gl/data';
 import {Model} from '@luma.gl/engine';
 import {flowLinesUniforms} from '../FlowLinesLayer/FlowLinesLayerUniforms.js';
@@ -17,6 +17,7 @@ import {
 import {
   flowBlending,
   applyFlowBlending,
+  NO_DEPTH_TEST,
   type FlowBlendingProps,
 } from '../flowBlending.js';
 import FragmentShader from './CurvedFlowLinesLayerFragment.glsl.js';
@@ -74,9 +75,7 @@ export default class CurvedFlowLinesLayer<F> extends Layer {
     outlineColor: [255, 255, 255, 255],
     curviness: 1,
     numSegments: {type: 'number', value: SHAFT_SEGMENTS, min: 2, max: 512},
-    parameters: {
-      depthTest: false,
-    },
+    parameters: NO_DEPTH_TEST,
   };
 
   private get numSegments(): number {
@@ -108,12 +107,16 @@ export default class CurvedFlowLinesLayer<F> extends Layer {
     this.getAttributeManager()!.addInstanced({
       instanceSourcePositions: {
         accessor: 'getSourcePosition',
+        // Convert WGS84 positions to the target CRS of a CustomProjectionView.
+        ...this.usePositionTransforms(),
         size: 3,
         transition: false,
         type: 'float64',
       },
       instanceTargetPositions: {
         accessor: 'getTargetPosition',
+        // Convert WGS84 positions to the target CRS of a CustomProjectionView.
+        ...this.usePositionTransforms(),
         size: 3,
         transition: false,
         type: 'float64',
@@ -165,7 +168,7 @@ export default class CurvedFlowLinesLayer<F> extends Layer {
     }
   }
 
-  draw(options: Parameters<Layer['draw']>[0]): void {
+  draw(options: LayerDrawOptions): void {
     const {
       drawOutline = true,
       outlineColor = [255, 255, 255, 255],
@@ -192,12 +195,19 @@ export default class CurvedFlowLinesLayer<F> extends Layer {
         curviness,
       },
     });
-    applyFlowBlending(
+    const drawOptions = applyFlowBlending(
       model,
+      this.getModelDrawOptions(model, options),
       this.props as unknown as Props<F>,
       Boolean(options.shaderModuleProps?.picking?.isActive),
     );
-    drawAntimeridian(this, model, this.state.vertexCount);
+    drawAntimeridian(
+      this,
+      model,
+      this.state.vertexCount,
+      options.renderPass,
+      drawOptions,
+    );
   }
 
   _getModel(): Model {

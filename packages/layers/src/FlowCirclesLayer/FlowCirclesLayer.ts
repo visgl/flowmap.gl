@@ -4,12 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {Layer, picking, project32} from '@deck.gl/core';
+import {Layer, picking, project32, type LayerDrawOptions} from '@deck.gl/core';
 import {Geometry, Model} from '@luma.gl/engine';
 import FragmentShader from './FlowCirclesLayerFragment.glsl.js';
 import VertexShader from './FlowCirclesLayerVertex.glsl.js';
 import {FlowCirclesLayerAttributes, RGBA} from '@flowmap.gl/data';
 import {LayerProps} from '../types.js';
+import {NO_DEPTH_TEST} from '../flowBlending.js';
 import {flowCirclesUniforms} from './FlowCirclesLayerUniforms.js';
 
 export type FlowCirclesDatum = Record<string, unknown>;
@@ -48,9 +49,7 @@ class FlowCirclesLayer extends Layer {
     getInRadius: {type: 'accessor', value: 1},
     getOutRadius: {type: 'accessor', value: 1},
     getOutOfScale: {type: 'accessor', value: 0},
-    parameters: {
-      depthTest: false,
-    },
+    parameters: NO_DEPTH_TEST,
   };
   // props!: Props;
 
@@ -74,6 +73,8 @@ class FlowCirclesLayer extends Layer {
         fp64: this.use64bitPositions(),
         transition: true,
         accessor: 'getPosition',
+        // Convert WGS84 positions to the target CRS of a CustomProjectionView.
+        ...this.usePositionTransforms(),
       },
       instanceInRadius: {
         size: 1,
@@ -114,7 +115,7 @@ class FlowCirclesLayer extends Layer {
     }
   }
 
-  draw() {
+  draw(options: LayerDrawOptions) {
     const {
       emptyColor = DEFAULT_EMPTY_COLOR,
       outlineEmptyMix = DEFAULT_OUTLINE_EMPTY_MIX,
@@ -134,7 +135,7 @@ class FlowCirclesLayer extends Layer {
         outlineEmptyMix,
       },
     });
-    model.draw(this.context.renderPass as any);
+    model.draw(options.renderPass, this.getModelDrawOptions(model, options));
   }
 
   _getModel(): Model {

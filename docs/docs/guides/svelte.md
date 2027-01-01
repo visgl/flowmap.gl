@@ -61,6 +61,7 @@ Create a `Map.svelte` component:
 
     // Initialize deck.gl
     deck = new Deck({
+      deviceProps: {type: 'webgl'}, // flowmap.gl layers require WebGL2
       canvas: deckCanvas,
       width: '100%',
       height: '100%',
@@ -239,6 +240,7 @@ Extend the component to support tooltips:
     });
 
     deck = new Deck({
+      deviceProps: {type: 'webgl'}, // flowmap.gl layers require WebGL2
       canvas: deckCanvas,
       width: '100%',
       height: '100%',

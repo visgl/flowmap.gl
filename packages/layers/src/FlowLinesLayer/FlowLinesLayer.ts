@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {Layer, picking, project32} from '@deck.gl/core';
+import {Layer, picking, project32, type LayerDrawOptions} from '@deck.gl/core';
 import {FlowLinesLayerAttributes, RGBA} from '@flowmap.gl/data';
 import {Model} from '@luma.gl/engine';
 import {LayerProps} from '../types.js';
@@ -16,6 +16,7 @@ import {
 import {
   flowBlending,
   applyFlowBlending,
+  NO_DEPTH_TEST,
   type FlowBlendingProps,
 } from '../flowBlending.js';
 import FragmentShader from './FlowLinesLayerFragment.glsl.js';
@@ -168,9 +169,7 @@ class FlowLinesLayer<F> extends Layer {
     thicknessUnit: 12,
     outlineThickness: 1,
     outlineColor: [255, 255, 255, 255],
-    parameters: {
-      depthTest: false,
-    },
+    parameters: NO_DEPTH_TEST,
   };
   // props!: Props;
 
@@ -201,12 +200,16 @@ class FlowLinesLayer<F> extends Layer {
     this.getAttributeManager()!.addInstanced({
       instanceSourcePositions: {
         accessor: 'getSourcePosition',
+        // Convert WGS84 positions to the target CRS of a CustomProjectionView.
+        ...this.usePositionTransforms(),
         size: 3,
         transition: false,
         type: 'float64',
       },
       instanceTargetPositions: {
         accessor: 'getTargetPosition',
+        // Convert WGS84 positions to the target CRS of a CustomProjectionView.
+        ...this.usePositionTransforms(),
         size: 3,
         transition: false,
         type: 'float64',
@@ -249,7 +252,7 @@ class FlowLinesLayer<F> extends Layer {
     }
   }
 
-  draw(options: Parameters<Layer['draw']>[0]): void {
+  draw(options: LayerDrawOptions): void {
     const {
       drawOutline = true,
       outlineColor = [255, 255, 255, 255],
@@ -275,12 +278,19 @@ class FlowLinesLayer<F> extends Layer {
         curviness: 1.0,
       },
     });
-    applyFlowBlending(
+    const drawOptions = applyFlowBlending(
       model,
+      this.getModelDrawOptions(model, options),
       this.props as unknown as Props<F>,
       Boolean(options.shaderModuleProps?.picking?.isActive),
     );
-    drawAntimeridian(this, model, this.state.vertexCount);
+    drawAntimeridian(
+      this,
+      model,
+      this.state.vertexCount,
+      options.renderPass,
+      drawOptions,
+    );
   }
 
   _getModel(): Model {

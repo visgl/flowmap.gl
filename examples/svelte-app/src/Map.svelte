@@ -41,6 +41,8 @@
       });
 
       deck = new Deck({
+        // Flowmap layers are written in GLSL, but deck.gl prefers WebGPU.
+        deviceProps: {type: 'webgl'},
         canvas: deckCanvas,
         width: '100%',
         height: '100%',

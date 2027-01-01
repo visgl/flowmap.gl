@@ -1,4 +1,4 @@
-import {MapView, _GlobeView as GlobeView} from '@deck.gl/core';
+import {MapView, GlobeView} from '@deck.gl/core';
 import {FlowmapLayer, AnimatedFlowLinesLayer} from '@flowmap.gl/layers';
 import {LocationFilterMode} from '@flowmap.gl/data';
 import {beforeEach, expect, test, vi} from 'vitest';

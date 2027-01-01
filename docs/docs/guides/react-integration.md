@@ -14,12 +14,16 @@ Install the required dependencies:
 npm install @flowmap.gl/layers @flowmap.gl/data deck.gl @deck.gl/react react-map-gl mapbox-gl
 ```
 
+deck.gl v10 requires React 19. HTML inside `DeckGL`, including the base map, goes into
+`<Html>`; React Map GL 8.2 or later then follows the deck.gl camera. flowmap.gl layers
+only support WebGL2, so pass `deviceProps={{type: 'webgl'}}`: deck.gl prefers WebGPU.
+
 ## Basic Setup
 
 ```tsx
 import {useState, useEffect} from 'react';
-import DeckGL from '@deck.gl/react';
-import {Map} from 'react-map-gl';
+import {DeckGL, Html} from '@deck.gl/react';
+import {Map} from 'react-map-gl/mapbox';
 import {FlowmapLayer} from '@flowmap.gl/layers';
 import {getViewStateForLocations} from '@flowmap.gl/data';
 import 'mapbox-gl/dist/mapbox-gl.css';
@@ -63,15 +67,18 @@ function App() {
 
   return (
     <DeckGL
+      deviceProps={{type: 'webgl'}}
       viewState={viewState}
       onViewStateChange={({viewState}) => setViewState(viewState)}
       controller={true}
       layers={layers}
     >
-      <Map
-        mapboxAccessToken={MAPBOX_TOKEN}
-        mapStyle="mapbox://styles/mapbox/dark-v10"
-      />
+      <Html behind>
+        <Map
+          mapboxAccessToken={MAPBOX_TOKEN}
+          mapStyle="mapbox://styles/mapbox/dark-v10"
+        />
+      </Html>
     </DeckGL>
   );
 }
@@ -146,15 +153,18 @@ function App() {
   return (
     <div style={{position: 'relative'}}>
       <DeckGL
+        deviceProps={{type: 'webgl'}}
         viewState={viewState}
         onViewStateChange={({viewState}) => setViewState(viewState)}
         controller={true}
         layers={layers}
       >
-        <Map
-          mapboxAccessToken={MAPBOX_TOKEN}
-          mapStyle="mapbox://styles/mapbox/dark-v10"
-        />
+        <Html behind>
+          <Map
+            mapboxAccessToken={MAPBOX_TOKEN}
+            mapStyle="mapbox://styles/mapbox/dark-v10"
+          />
+        </Html>
       </DeckGL>
 
       {tooltip && (
@@ -212,8 +222,8 @@ Here's a full example with UI controls for common settings:
 
 ```tsx
 import {useState, useEffect, useMemo} from 'react';
-import DeckGL from '@deck.gl/react';
-import {Map} from 'react-map-gl';
+import {DeckGL, Html} from '@deck.gl/react';
+import {Map} from 'react-map-gl/mapbox';
 import {FlowmapLayer, PickingType} from '@flowmap.gl/layers';
 import {getViewStateForLocations} from '@flowmap.gl/data';
 import 'mapbox-gl/dist/mapbox-gl.css';
@@ -291,6 +301,7 @@ function App() {
       style={{position: 'relative', width: '100vw', height: '100vh'}}
     >
       <DeckGL
+        deviceProps={{type: 'webgl'}}
         viewState={viewState}
         onViewStateChange={({viewState}) => {
           setViewState(viewState);
@@ -300,14 +311,16 @@ function App() {
         layers={layers}
         style={{mixBlendMode: darkMode ? 'screen' : 'darken'}}
       >
-        <Map
-          mapboxAccessToken={MAPBOX_TOKEN}
-          mapStyle={
-            darkMode
-              ? 'mapbox://styles/mapbox/dark-v10'
-              : 'mapbox://styles/mapbox/light-v10'
-          }
-        />
+        <Html behind>
+          <Map
+            mapboxAccessToken={MAPBOX_TOKEN}
+            mapStyle={
+              darkMode
+                ? 'mapbox://styles/mapbox/dark-v10'
+                : 'mapbox://styles/mapbox/light-v10'
+            }
+          />
+        </Html>
       </DeckGL>
 
       {/* Controls */}

@@ -1,4 +1,4 @@
-import {_GlobeViewport as GlobeViewport} from '@deck.gl/core';
+import {GlobeViewport} from '@deck.gl/core';
 import {FlowmapLayer} from '@flowmap.gl/layers';
 import FlowmapSelectors, {
   MAX_FLOW_CURVE_OFFSET_PX,

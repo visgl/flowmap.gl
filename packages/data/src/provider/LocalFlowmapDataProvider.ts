@@ -22,6 +22,7 @@ import {
   getViewStateForLocations,
 } from '../getViewStateForLocations.js';
 import {ClusterIndex} from '../cluster/ClusterIndex.js';
+import {prepareCustomProjection} from '../custom-projection.js';
 
 export default class LocalFlowmapDataProvider<
   L extends Record<string, any>,
@@ -56,6 +57,13 @@ export default class LocalFlowmapDataProvider<
 
   async setFlowmapState(flowmapState: FlowmapState): Promise<void> {
     this.flowmapState = flowmapState;
+    await this.prepareProjection(flowmapState);
+  }
+
+  /** Resolve a custom projection's CRS before computing projected layer data. */
+  private prepareProjection(flowmapState: FlowmapState): Promise<void> {
+    const crs = flowmapState.viewport.custom?.crs;
+    return crs ? prepareCustomProjection(crs) : Promise.resolve();
   }
 
   getFlowmapState(): FlowmapState | undefined {
@@ -88,6 +96,12 @@ export default class LocalFlowmapDataProvider<
   async getLayersData(): Promise<LayersData | undefined> {
     if (!this.flowmapState || !this.flowmapData) {
       return undefined;
+    }
+    const state = this.flowmapState;
+    await this.prepareProjection(state);
+    // A newer state may have arrived while the projection was resolving.
+    if (state !== this.flowmapState || !this.flowmapData) {
+      return this.getLayersData();
     }
     return this.selectors.getLayersData(this.flowmapState, this.flowmapData);
   }

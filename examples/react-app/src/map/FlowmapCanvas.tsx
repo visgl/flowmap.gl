@@ -1,9 +1,4 @@
-import {
-  _GlobeView as GlobeView,
-  MapView,
-  type MapViewState,
-  type Layer,
-} from '@deck.gl/core';
+import {GlobeView, MapView, type MapViewState, type Layer} from '@deck.gl/core';
 import {
   getFlowmapCanvasStyle,
   getFlowmapCanvasEffects,

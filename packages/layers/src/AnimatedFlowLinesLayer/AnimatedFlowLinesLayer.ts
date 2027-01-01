@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {Layer, picking, project32} from '@deck.gl/core';
+import {Layer, picking, project32, type LayerDrawOptions} from '@deck.gl/core';
 import {Model} from '@luma.gl/engine';
 import FragmentShader from './AnimatedFlowLinesLayerFragment.glsl.js';
 import VertexShader from './AnimatedFlowLinesLayerVertex.glsl.js';
@@ -18,6 +18,7 @@ import {
 import {
   flowBlending,
   applyFlowBlending,
+  NO_DEPTH_TEST,
   type FlowBlendingProps,
 } from '../flowBlending.js';
 import {animatedFlowLinesUniforms} from './AnimatedFlowLinesLayerUniforms.js';
@@ -79,9 +80,7 @@ export default class AnimatedFlowLinesLayer<F> extends Layer {
     getThickness: {type: 'accessor', value: 1},
     thicknessUnit: 12,
     numSegments: {type: 'number', value: 1, min: 1, max: 512},
-    parameters: {
-      depthTest: false,
-    },
+    parameters: NO_DEPTH_TEST,
   };
 
   constructor(props: Props<F>) {
@@ -119,12 +118,16 @@ export default class AnimatedFlowLinesLayer<F> extends Layer {
         type: 'float64',
         transition: true,
         accessor: 'getSourcePosition',
+        // Convert WGS84 positions to the target CRS of a CustomProjectionView.
+        ...this.usePositionTransforms(),
       },
       instanceTargetPositions: {
         size: 3,
         type: 'float64',
         transition: true,
         accessor: 'getTargetPosition',
+        // Convert WGS84 positions to the target CRS of a CustomProjectionView.
+        ...this.usePositionTransforms(),
       },
       instanceColors: {
         size: 4,
@@ -179,7 +182,7 @@ export default class AnimatedFlowLinesLayer<F> extends Layer {
     }
   }
 
-  draw(options: Parameters<Layer['draw']>[0]): void {
+  draw(options: LayerDrawOptions): void {
     const {thicknessUnit = 12, animationTailLength = 0.7} = this
       .props as unknown as Props<F>;
     const timestamp = Date.now() / 1000;
@@ -196,12 +199,19 @@ export default class AnimatedFlowLinesLayer<F> extends Layer {
         currentTime: animationTime,
       },
     });
-    applyFlowBlending(
+    const drawOptions = applyFlowBlending(
       model,
+      this.getModelDrawOptions(model, options),
       this.props as unknown as Props<F>,
       Boolean(options.shaderModuleProps?.picking?.isActive),
     );
-    drawAntimeridian(this, model, this.state.vertexCount);
+    drawAntimeridian(
+      this,
+      model,
+      this.state.vertexCount,
+      options.renderPass,
+      drawOptions,
+    );
   }
 
   _getModel(): Model {

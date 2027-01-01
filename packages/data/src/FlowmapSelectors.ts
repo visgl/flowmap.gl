@@ -12,6 +12,7 @@ import seedrandom from 'seedrandom';
 import FlowmapAggregateAccessors from './FlowmapAggregateAccessors.js';
 import {FlowmapState} from './FlowmapState.js';
 import {getFlowHasReverseValues} from './flow-picking.js';
+import {getCustomProjector} from './custom-projection.js';
 import {
   getGlobeVisibility,
   projectGlobeLocation,
@@ -2027,7 +2028,16 @@ function calculateCurveOffsets<L, F>(
     let targetLon = getLocationLon(dest);
     const targetLat = getLocationLat(dest);
     let lengthPx: number;
-    if (viewport.globe) {
+    const customProjector = viewport.custom
+      ? getCustomProjector(viewport.custom.crs)
+      : undefined;
+    if (customProjector) {
+      // Measure the straight chord in the target projection plane, as drawn.
+      const [ax, ay] = customProjector(sourceLon, sourceLat);
+      const [bx, by] = customProjector(targetLon, targetLat);
+      lengthPx = Math.hypot(bx - ax, by - ay) * Math.pow(2, viewport.zoom ?? 0);
+    } else if (viewport.globe || viewport.custom) {
+      // Surface distance; also the fallback for an unresolved custom CRS.
       const [ax, ay, az] = projectGlobeLocation(sourceLon, sourceLat);
       const [bx, by, bz] = projectGlobeLocation(targetLon, targetLat);
       const sinAngle = Math.hypot(

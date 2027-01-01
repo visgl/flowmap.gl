@@ -19,6 +19,8 @@ export function setupDeck(props) {
         useDevicePixels: false,
         viewState: {longitude: 0, latitude: 0, zoom: 1},
         controller: false,
+        // Flowmap layers are GLSL-only, and deck.gl prefers WebGPU.
+        deviceProps: {type: 'webgl'},
         ...props,
         onLoad: resolve,
         onError: (error) => {

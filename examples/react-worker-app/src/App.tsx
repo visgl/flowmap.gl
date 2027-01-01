@@ -5,7 +5,8 @@
  */
 
 import {ReactNode, useEffect, useMemo, useState} from 'react';
-import DeckGL from '@deck.gl/react';
+import type {MapViewState} from '@deck.gl/core';
+import {DeckGL, Html} from '@deck.gl/react';
 import {
   FlowmapLayer,
   FlowmapLayerPickingInfo,
@@ -13,7 +14,7 @@ import {
   getFlowmapCanvasStyle,
   getFlowmapCanvasEffects,
 } from '@flowmap.gl/layers';
-import {FlowmapDataProvider, ViewportProps} from '@flowmap.gl/data';
+import {FlowmapDataProvider} from '@flowmap.gl/data';
 import {FlowDatum, LocationDatum, createWorkerDataProvider} from './worker';
 import {Map as ReactMapGl} from 'react-map-gl/maplibre';
 import {initLilGui, UI_INITIAL, useUI} from '@flowmap.gl/examples-common';
@@ -27,6 +28,9 @@ const MAP_STYLE_LIGHT =
   'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
 const MAP_STYLE_DARK =
   'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
+
+// Flowmap layers are written in GLSL, but deck.gl prefers WebGPU.
+const WEBGL = {type: 'webgl'} as const;
 
 type TooltipState = {
   position: {left: number; top: number};
@@ -67,7 +71,7 @@ async function createDataProvider(
 
 function App() {
   const [config] = useUI(UI_INITIAL, initLilGui);
-  const [viewState, setViewState] = useState<ViewportProps>();
+  const [viewState, setViewState] = useState<MapViewState>();
   const [data, setData] = useState<{
     dataProvider: FlowmapDataProvider<LocationDatum, FlowDatum>;
     clusteringMethod: string;
@@ -91,7 +95,7 @@ function App() {
         height,
       ]);
       if (viewState && !controller.signal.aborted) {
-        setViewState((previous) => previous ?? viewState);
+        setViewState((previous) => previous ?? (viewState as MapViewState));
       }
     })().catch((error) => {
       if (!controller.signal.aborted) setDataError(String(error));
@@ -154,6 +158,7 @@ function App() {
     >
       {dataError && <div role="alert">{dataError}</div>}
       <DeckGL
+        deviceProps={WEBGL}
         effects={effects}
         width="100%"
         height="100%"
@@ -164,9 +169,11 @@ function App() {
         layers={layers}
         style={getFlowmapCanvasStyle(config)}
       >
-        <ReactMapGl
-          mapStyle={config.darkMode ? MAP_STYLE_DARK : MAP_STYLE_LIGHT}
-        />
+        <Html behind>
+          <ReactMapGl
+            mapStyle={config.darkMode ? MAP_STYLE_DARK : MAP_STYLE_LIGHT}
+          />
+        </Html>
       </DeckGL>
       {tooltip && (
         <div className="tooltip" style={tooltip.position}>
