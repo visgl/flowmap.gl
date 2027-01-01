@@ -30,9 +30,8 @@ const config = {
       ({
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
-          // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          editUrl: 'https://github.com/visgl/flowmap.gl-docs',
+          editUrl: 'https://github.com/visgl/flowmap.gl/edit/main/docs/',
           // The latest release is served at /docs and comes from docs/versioned_docs/.
           // docs/docs/ is the unreleased version, served at /docs/next.
           lastVersion: '9.5',

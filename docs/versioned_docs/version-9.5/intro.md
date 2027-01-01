@@ -68,10 +68,10 @@ If you don't need to write code, check out these tools built with flowmap.gl:
 
 Explore the source code of these example implementations:
 
-- [React example](https://github.com/visgl/flowmap.gl/tree/main/examples/react-app) - Full React + react-map-gl setup
-- [React worker example](https://github.com/visgl/flowmap.gl/tree/main/examples/react-worker-app) - Large datasets with Web Worker
-- [Vanilla JS example](https://github.com/visgl/flowmap.gl/tree/main/examples/vite-app) - Pure JavaScript with Vite
-- [Svelte example](https://github.com/visgl/flowmap.gl/tree/main/examples/svelte-app) - Svelte integration
+- [React example](https://github.com/visgl/flowmap.gl/tree/v9.5.0/examples/react-app) - Full React + react-map-gl setup
+- [React worker example](https://github.com/visgl/flowmap.gl/tree/v9.5.0/examples/react-worker-app) - Large datasets with Web Worker
+- [Vanilla JS example](https://github.com/visgl/flowmap.gl/tree/v9.5.0/examples/vite-app) - Pure JavaScript with Vite
+- [Svelte example](https://github.com/visgl/flowmap.gl/tree/v9.5.0/examples/svelte-app) - Svelte integration
 
 ## Next Steps
 
