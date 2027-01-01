@@ -135,14 +135,17 @@ export function getProjectionViewState(
   const latitude = (south + north) / 2;
   const metersPerDegreeLng =
     METERS_PER_DEGREE * Math.cos((latitude * Math.PI) / 180);
+  // Keep at least half of a narrow screen for the region.
+  const shrink = Math.min(1, width / 2 / (padding.left + padding.right));
+  const left = padding.left * shrink;
+  const right = padding.right * shrink;
   const pixelsPerMeter = Math.min(
-    Math.max(width - padding.left - padding.right, 1) /
-      ((east - west) * metersPerDegreeLng),
+    Math.max(width - left - right, 1) / ((east - west) * metersPerDegreeLng),
     Math.max(height - padding.top - padding.bottom, 1) /
       ((north - south) * METERS_PER_DEGREE),
   );
   // Move the center so the bounds sit in the middle of the unpadded area.
-  const offsetX = (padding.right - padding.left) / 2 / pixelsPerMeter;
+  const offsetX = (right - left) / 2 / pixelsPerMeter;
   const offsetY = (padding.bottom - padding.top) / 2 / pixelsPerMeter;
   return {
     center: [
@@ -152,10 +155,6 @@ export function getProjectionViewState(
     ],
     zoom: Math.log2((pixelsPerMeter * EARTH_CIRCUMFERENCE) / 512),
   };
-}
-
-export function isCustomProjection(name: ProjectionName): boolean {
-  return name in CUSTOM_PROJECTIONS;
 }
 
 /** The dataset a regional projection requires, if any. */

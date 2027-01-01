@@ -407,6 +407,7 @@ new Deck({
   resolves the CRS definition with `@math.gl/geospatial/projection`, so this also
   works with worker data providers (see `ViewportProps.custom`). Until a definition
   resolves, or if it cannot be resolved, bends fall back to great-circle lengths.
+  This includes PROJJSON objects: pass the view's `crs` as a string to avoid it.
 - **Clustering** uses the flat (Mercator) cluster hierarchy. A
   `CustomProjectionView` zoom level has the same equatorial scale as a Web Mercator
   zoom level, so generated cluster levels are selected by the view's zoom.

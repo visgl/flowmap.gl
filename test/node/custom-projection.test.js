@@ -120,19 +120,16 @@ describe('custom projection data', () => {
 
     const [ax, ay] = getCustomProjector(EQUAL_EARTH)(-30, 60);
     const [bx, by] = getCustomProjector(EQUAL_EARTH)(30, 60);
-    const lengthPx = Math.hypot(bx - ax, by - ay) * 2;
-    expect(custom).toBeCloseTo(
+    const offsetForLength = (lengthPx) =>
       MAX_FLOW_CURVE_OFFSET_PX /
-        (1 + MAX_FLOW_CURVE_OFFSET_PX / (lengthPx * 0.35)),
+      (1 + MAX_FLOW_CURVE_OFFSET_PX / (lengthPx * 0.35));
+    expect(custom).toBeCloseTo(
+      offsetForLength(Math.hypot(bx - ax, by - ay) * 2),
       4,
     );
-  });
 
-  test('falls back to surface distance without a CRS definition', async () => {
-    const layersData = await getLayersData({
-      custom: {bounds: [-180, -90, 180, 90]},
-    });
-    const offsets = layersData.lineAttributes.attributes.getCurveOffset.value;
-    expect(offsets.every((offset) => offset > 0)).toBe(true);
+    // Without a CRS definition, use the great-circle length (28.955°).
+    const fallback = await offsetFor({custom: {bounds}});
+    expect(fallback).toBeCloseTo(offsetForLength((28.955 / 360) * 512 * 2), 2);
   });
 });

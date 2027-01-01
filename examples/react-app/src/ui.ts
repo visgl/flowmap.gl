@@ -1,6 +1,13 @@
 import {initLilGui, UI_INITIAL} from '@flowmap.gl/examples-common';
 import {PROJECTION_NAMES, type ProjectionName} from './map/projections';
 
+// Links saved before the projection control was added used `globe=false`.
+const params = new URLSearchParams(globalThis.location.search);
+if (params.get('globe') === 'false' && !params.has('projection')) {
+  params.set('projection', 'mercator');
+  globalThis.history.replaceState(null, '', `?${params}`);
+}
+
 // The shared GUI binds directly to UI_INITIAL. These controls belong only to
 // this example; the other example entry points keep their existing defaults.
 export const initialConfig = Object.assign(UI_INITIAL, {
