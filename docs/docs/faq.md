@@ -14,7 +14,7 @@ flowmap.gl is a WebGL-powered layer for [deck.gl](https://deck.gl) that visualiz
 
 ### What data formats are supported?
 
-flowmap.gl accepts any object structure for locations and flows. You provide accessor functions to extract the required fields (id, lat, lon, origin, dest, count). See [Data Format](/docs/data-format) for details.
+flowmap.gl accepts any object structure for locations and flows. You provide accessor functions to extract the required fields (id, lat, lon, origin, dest, count). See [Data Format](./data-format.md) for details.
 
 ### Do I need a Mapbox token?
 

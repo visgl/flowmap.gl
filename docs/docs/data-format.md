@@ -204,7 +204,7 @@ new FlowmapLayer({
 
 ## Pre-computed Clusters
 
-For large datasets, you can provide pre-computed cluster levels to improve performance. See the [Clustering](/docs/api/clustering) documentation for details.
+For large datasets, you can provide pre-computed cluster levels to improve performance. See the [Clustering](./api/clustering.md) documentation for details.
 
 ```typescript
 const data = {

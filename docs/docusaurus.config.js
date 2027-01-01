@@ -33,6 +33,12 @@ const config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl: 'https://github.com/visgl/flowmap.gl-docs',
+          // The latest release is served at /docs and comes from docs/versioned_docs/.
+          // docs/docs/ is the unreleased version, served at /docs/next.
+          lastVersion: '9.5',
+          versions: {
+            current: {label: '10.0 (next)', path: 'next', banner: 'unreleased'},
+          },
         },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
@@ -63,6 +69,10 @@ const config = {
             label: 'Docs',
           },
           // {to: '/blog', label: 'Blog', position: 'left'},
+          {
+            type: 'docsVersionDropdown',
+            position: 'right',
+          },
           {
             href: 'https://github.com/visgl/flowmap.gl',
             label: 'GitHub',
