@@ -11,7 +11,7 @@ This guide shows how to integrate flowmap.gl with React and react-map-gl for a f
 Install the required dependencies:
 
 ```bash
-npm install @flowmap.gl/layers @flowmap.gl/data deck.gl @deck.gl/react react-map-gl mapbox-gl
+npm install @flowmap.gl/layers@next @flowmap.gl/data@next deck.gl @deck.gl/react react-map-gl mapbox-gl
 ```
 
 deck.gl v10 requires React 19. HTML inside `DeckGL`, including the base map, goes into

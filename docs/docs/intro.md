@@ -18,7 +18,7 @@ flowmap.gl is a flow map drawing layer for [deck.gl](https://deck.gl). It can be
 ## Quick Install
 
 ```bash
-npm install @flowmap.gl/layers @flowmap.gl/data deck.gl
+npm install @flowmap.gl/layers@next @flowmap.gl/data@next deck.gl
 ```
 
 ## Minimal Example
@@ -76,6 +76,6 @@ Explore the source code of these example implementations:
 
 ## Next Steps
 
-- [Getting Started](/docs/getting-started) - Installation and setup
-- [Data Format](/docs/data-format) - Structure your data
-- [FlowmapLayer API](/docs/api/flowmap-layer) - Complete props reference
+- [Getting Started](./getting-started.md) - Installation and setup
+- [Data Format](./data-format.md) - Structure your data
+- [FlowmapLayer API](./api/flowmap-layer.md) - Complete props reference

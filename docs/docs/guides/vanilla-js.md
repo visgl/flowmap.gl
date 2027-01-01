@@ -11,7 +11,7 @@ This guide shows how to use flowmap.gl with vanilla JavaScript (no React).
 Install the required dependencies:
 
 ```bash
-npm install @flowmap.gl/layers @flowmap.gl/data @deck.gl/core mapbox-gl
+npm install @flowmap.gl/layers@next @flowmap.gl/data@next @deck.gl/core mapbox-gl
 ```
 
 ## HTML Setup
@@ -372,7 +372,7 @@ For modern development, use Vite:
 ```bash
 npm create vite@latest my-flowmap-app -- --template vanilla
 cd my-flowmap-app
-npm install @flowmap.gl/layers @flowmap.gl/data @deck.gl/core mapbox-gl
+npm install @flowmap.gl/layers@next @flowmap.gl/data@next @deck.gl/core mapbox-gl
 ```
 
 Then update `main.js` with the code above.

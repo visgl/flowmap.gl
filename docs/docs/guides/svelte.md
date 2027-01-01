@@ -11,7 +11,7 @@ This guide shows how to integrate flowmap.gl with Svelte applications.
 Install the required dependencies:
 
 ```bash
-npm install @flowmap.gl/layers @flowmap.gl/data @deck.gl/core mapbox-gl
+npm install @flowmap.gl/layers@next @flowmap.gl/data@next @deck.gl/core mapbox-gl
 ```
 
 ## Basic Component

@@ -1,0 +1,28 @@
+{
+  "docsSidebar": [
+    "intro",
+    "getting-started",
+    "data-format",
+    {
+      "type": "category",
+      "label": "Guides",
+      "items": [
+        "guides/react-integration",
+        "guides/vanilla-js",
+        "guides/svelte"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "API Reference",
+      "items": [
+        "api/flowmap-layer",
+        "api/color-schemes",
+        "api/clustering",
+        "api/types"
+      ]
+    },
+    "faq",
+    "development"
+  ]
+}

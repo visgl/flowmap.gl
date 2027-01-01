@@ -30,6 +30,16 @@ $ pnpm build
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
+### Versions
+
+- `docs/docs/` holds the docs for the unreleased version, served at `/docs/next`.
+- `docs/versioned_docs/version-9.5/` holds the docs for the latest release, served at
+  `/docs`. It is a copy, so fixes to the 9.5 docs have to be made there.
+
+Link between docs pages with relative file paths, such as `./data-format.md`. They
+stay within the reader's version, while `/docs/...` links always lead to the latest
+release.
+
 ### Combined docs and demo build
 
 From the repository root:

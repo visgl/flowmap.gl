@@ -162,7 +162,7 @@ Whether to use dark mode colors. When `true`, the color scheme is reversed and l
 - Type: `string | string[]`
 - Default: `'Teal'`
 
-The color scheme for flows. Can be a preset name (see [Color Schemes](/docs/api/color-schemes)) or a custom array of colors:
+The color scheme for flows. Can be a preset name (see [Color Schemes](./color-schemes.md)) or a custom array of colors:
 
 ```typescript
 // Use a preset

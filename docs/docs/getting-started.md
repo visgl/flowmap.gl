@@ -12,10 +12,10 @@ Install flowmap.gl packages along with the required peer dependencies:
 
 ```bash
 # Using npm
-npm install @flowmap.gl/layers @flowmap.gl/data deck.gl
+npm install @flowmap.gl/layers@next @flowmap.gl/data@next deck.gl
 
 # Using pnpm
-pnpm add @flowmap.gl/layers @flowmap.gl/data deck.gl
+pnpm add @flowmap.gl/layers@next @flowmap.gl/data@next deck.gl
 ```
 
 ### Peer Dependencies
@@ -93,11 +93,11 @@ flowmap.gl requires two pieces of data:
 1. **Locations**: Geographic points with unique IDs and coordinates
 2. **Flows**: Movement records between locations with magnitude
 
-See the [Data Format](/docs/data-format) guide for detailed information about structuring your data.
+See the [Data Format](./data-format.md) guide for detailed information about structuring your data.
 
 ## Next Steps
 
-- [Data Format](/docs/data-format) - Learn how to structure your data
-- [FlowmapLayer API](/docs/api/flowmap-layer) - Complete props reference
-- [React Integration](/docs/guides/react-integration) - Full React example with tooltips
-- [Color Schemes](/docs/api/color-schemes) - Customize your flow map appearance
+- [Data Format](./data-format.md) - Learn how to structure your data
+- [FlowmapLayer API](./api/flowmap-layer.md) - Complete props reference
+- [React Integration](./guides/react-integration.md) - Full React example with tooltips
+- [Color Schemes](./api/color-schemes.md) - Customize your flow map appearance
