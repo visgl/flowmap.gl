@@ -31,8 +31,15 @@ jobs:
             exit 0
           fi
 
+          # A semver prerelease suffix (v10.0.0-beta.1) must not become "Latest".
+          flags=()
+          case "${TAG%%+*}" in
+            *-*) flags+=(--prerelease) ;;
+          esac
+
           gh release create "$TAG" \
             --repo "$REPO" \
             --verify-tag \
             --title "$TAG" \
-            --generate-notes
+            --generate-notes \
+            "${flags[@]}"

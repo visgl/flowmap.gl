@@ -1,15 +1,18 @@
 # Change log
 
-## [Unreleased]
+## [10.0.0-beta.1] - 2027-01-01
+
+**WebGPU is not supported yet.** deck.gl v10 prefers WebGPU for a standalone `Deck`
+or `DeckGL`, where `FlowmapLayer` throws an error. Pass
+`deviceProps: {type: 'webgl'}` to use WebGL2. Mapbox and MapLibre overlays use
+WebGL2 by default and need no change. WebGPU support is tracked in
+[#143](https://github.com/visgl/flowmap.gl/issues/143).
 
 - Upgrade to deck.gl v10, luma.gl v10, math.gl v5 and loaders.gl v5.
   `@flowmap.gl/layers` now requires `@deck.gl/*` `^10.0.0`
   and `@luma.gl/core`, `@luma.gl/engine` and `@luma.gl/shaders` `^10.0.7`
   (`@luma.gl/shadertools` was renamed). `@flowmap.gl/data` depends on
   `@math.gl/geospatial` instead of `@math.gl/web-mercator`.
-- **WebGL2 must be requested explicitly.** deck.gl v10 prefers WebGPU for a
-  standalone `Deck` or `DeckGL`, which flowmap.gl layers do not support. Pass
-  `deviceProps: {type: 'webgl'}`. Map overlays keep using WebGL2.
 - deck.gl v10 ignores WebGL names in `parameters`. Replace `depthTest: true` with
   `depthCompare: 'less-equal'` and `depthWriteEnabled: true`.
 - Migrate the globe occlusion shader injections to luma.gl v10 shader plugins.
