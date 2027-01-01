@@ -11,8 +11,13 @@ This guide shows how to use flowmap.gl with vanilla JavaScript (no React).
 Install the required dependencies:
 
 ```bash
-npm install @flowmap.gl/layers@next @flowmap.gl/data@next @deck.gl/core mapbox-gl
+npm install @flowmap.gl/layers@next @flowmap.gl/data@next @deck.gl/core maplibre-gl
 ```
+
+The base map uses [MapLibre](https://maplibre.org/) with free
+[OpenFreeMap](https://openfreemap.org/) styles, so you don't need an access token.
+MapLibre needs to know where its worker script is: the examples use Vite's `?worker&url`
+import. With Webpack, see [Using with Webpack](#using-with-webpack).
 
 ## HTML Setup
 
@@ -25,10 +30,6 @@ Create an HTML file with a canvas for deck.gl and a container for the map:
     <meta charset="utf-8" />
     <title>Flowmap.gl</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link
-      href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css"
-      rel="stylesheet"
-    />
     <style>
       body {
         margin: 0;
@@ -59,11 +60,13 @@ Create an HTML file with a canvas for deck.gl and a container for the map:
 
 ```javascript
 import {Deck} from '@deck.gl/core';
-import mapboxgl from 'mapbox-gl';
+import * as maplibregl from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import {FlowmapLayer} from '@flowmap.gl/layers';
 import {getViewStateForLocations} from '@flowmap.gl/data';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
-const MAPBOX_TOKEN = 'your-mapbox-token';
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 // Sample data
 const data = {
@@ -88,11 +91,10 @@ const INITIAL_VIEW_STATE = getViewStateForLocations(
   {pad: 0.3},
 );
 
-// Initialize Mapbox
-const map = new mapboxgl.Map({
+// Initialize MapLibre
+const map = new maplibregl.Map({
   container: 'map',
-  accessToken: MAPBOX_TOKEN,
-  style: 'mapbox://styles/mapbox/dark-v10',
+  style: 'https://tiles.openfreemap.org/styles/dark',
   interactive: false, // deck.gl will handle interaction
   center: [INITIAL_VIEW_STATE.longitude, INITIAL_VIEW_STATE.latitude],
   zoom: INITIAL_VIEW_STATE.zoom,
@@ -109,7 +111,7 @@ const deck = new Deck({
   initialViewState: INITIAL_VIEW_STATE,
   controller: true,
   onViewStateChange: ({viewState}) => {
-    // Sync Mapbox with deck.gl view state
+    // Sync MapLibre with deck.gl view state
     map.jumpTo({
       center: [viewState.longitude, viewState.latitude],
       zoom: viewState.zoom,
@@ -223,11 +225,13 @@ Here's a more complete example with runtime configuration:
 
 ```javascript
 import {Deck} from '@deck.gl/core';
-import mapboxgl from 'mapbox-gl';
+import * as maplibregl from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import {FlowmapLayer} from '@flowmap.gl/layers';
 import {getViewStateForLocations} from '@flowmap.gl/data';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
-const MAPBOX_TOKEN = 'your-mapbox-token';
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 // Configuration state
 const config = {
@@ -257,10 +261,9 @@ async function init() {
   );
 
   // Initialize map
-  map = new mapboxgl.Map({
+  map = new maplibregl.Map({
     container: 'map',
-    accessToken: MAPBOX_TOKEN,
-    style: 'mapbox://styles/mapbox/dark-v10',
+    style: 'https://tiles.openfreemap.org/styles/dark',
     interactive: false,
     center: [initialViewState.longitude, initialViewState.latitude],
     zoom: initialViewState.zoom,
@@ -319,7 +322,7 @@ function setupControls() {
   document.getElementById('darkMode').addEventListener('change', (e) => {
     config.darkMode = e.target.checked;
     map.setStyle(
-      `mapbox://styles/mapbox/${config.darkMode ? 'dark' : 'light'}-v10`,
+      `https://tiles.openfreemap.org/styles/${config.darkMode ? 'dark' : 'positron'}`,
     );
     updateDeck();
   });
@@ -372,7 +375,7 @@ For modern development, use Vite:
 ```bash
 npm create vite@latest my-flowmap-app -- --template vanilla
 cd my-flowmap-app
-npm install @flowmap.gl/layers@next @flowmap.gl/data@next @deck.gl/core mapbox-gl
+npm install @flowmap.gl/layers@next @flowmap.gl/data@next @deck.gl/core maplibre-gl
 ```
 
 Then update `main.js` with the code above.
@@ -393,6 +396,14 @@ module.exports = {
     ],
   },
 };
+```
+
+Webpack doesn't support the `?worker&url` import. Remove it and set the worker URL like this:
+
+```javascript
+maplibregl.setWorkerUrl(
+  new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).href,
+);
 ```
 
 ## Complete Example Repository

@@ -26,12 +26,7 @@ We use [pnpm](https://pnpm.io/installation) to manage the dependencies.
 # Install dependencies
 pnpm install
 
-# Add your Mapbox token to .env (needed for background map)
-cd examples/react-app
-cp .env.example .env
-
 # Start example app in dev mode
-cd ../..
 pnpm start
 ```
 

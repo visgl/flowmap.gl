@@ -11,8 +11,13 @@ This guide shows how to integrate flowmap.gl with Svelte applications.
 Install the required dependencies:
 
 ```bash
-npm install @flowmap.gl/layers @flowmap.gl/data @deck.gl/core@9 mapbox-gl
+npm install @flowmap.gl/layers @flowmap.gl/data @deck.gl/core@9 maplibre-gl
 ```
+
+The base map uses [MapLibre](https://maplibre.org/) with free
+[OpenFreeMap](https://openfreemap.org/) styles, so you don't need an access token.
+MapLibre needs to know where its worker script is: the examples use Vite's `?worker&url`
+import.
 
 ## Basic Component
 
@@ -21,10 +26,14 @@ Create a `Map.svelte` component:
 ```svelte
 <script>
   import {onDestroy, onMount} from 'svelte';
-  import mapboxgl from 'mapbox-gl';
+  import * as maplibregl from 'maplibre-gl';
+  import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
   import {Deck} from '@deck.gl/core';
   import {FlowmapLayer} from '@flowmap.gl/layers';
   import {getViewStateForLocations} from '@flowmap.gl/data';
+  import 'maplibre-gl/dist/maplibre-gl.css';
+
+  maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
   export let data;
   export let darkMode = true;
@@ -34,8 +43,6 @@ Create a `Map.svelte` component:
   let deckCanvas;
   let map;
   let deck;
-
-  const MAPBOX_TOKEN = 'your-mapbox-token';
 
   onMount(() => {
     if (!data) return;
@@ -49,11 +56,10 @@ Create a `Map.svelte` component:
       {pad: 0.3}
     );
 
-    // Initialize Mapbox
-    map = new mapboxgl.Map({
+    // Initialize MapLibre
+    map = new maplibregl.Map({
       container: mapContainer,
-      accessToken: MAPBOX_TOKEN,
-      style: `mapbox://styles/mapbox/${darkMode ? 'dark' : 'light'}-v10`,
+      style: `https://tiles.openfreemap.org/styles/${darkMode ? 'dark' : 'positron'}`,
       interactive: false,
       center: [initialViewState.longitude, initialViewState.latitude],
       zoom: initialViewState.zoom,
@@ -113,13 +119,6 @@ Create a `Map.svelte` component:
     updateLayers();
   }
 </script>
-
-<svelte:head>
-  <link
-    rel="stylesheet"
-    href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css"
-  />
-</svelte:head>
 
 <div class="container">
   <div bind:this={mapContainer} class="map"></div>
@@ -201,10 +200,14 @@ Extend the component to support tooltips:
 ```svelte
 <script>
   import {onDestroy, onMount} from 'svelte';
-  import mapboxgl from 'mapbox-gl';
+  import * as maplibregl from 'maplibre-gl';
+  import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
   import {Deck} from '@deck.gl/core';
   import {FlowmapLayer} from '@flowmap.gl/layers';
   import {getViewStateForLocations} from '@flowmap.gl/data';
+  import 'maplibre-gl/dist/maplibre-gl.css';
+
+  maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
   export let data;
   export let darkMode = true;
@@ -215,8 +218,6 @@ Extend the component to support tooltips:
   let map;
   let deck;
   let tooltip = null;
-
-  const MAPBOX_TOKEN = 'your-mapbox-token';
 
   onMount(() => {
     if (!data) return;
@@ -229,10 +230,9 @@ Extend the component to support tooltips:
       {pad: 0.3}
     );
 
-    map = new mapboxgl.Map({
+    map = new maplibregl.Map({
       container: mapContainer,
-      accessToken: MAPBOX_TOKEN,
-      style: `mapbox://styles/mapbox/${darkMode ? 'dark' : 'light'}-v10`,
+      style: `https://tiles.openfreemap.org/styles/${darkMode ? 'dark' : 'positron'}`,
       interactive: false,
       center: [initialViewState.longitude, initialViewState.latitude],
       zoom: initialViewState.zoom,
@@ -305,13 +305,6 @@ Extend the component to support tooltips:
     updateLayers();
   }
 </script>
-
-<svelte:head>
-  <link
-    rel="stylesheet"
-    href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css"
-  />
-</svelte:head>
 
 <div class="container">
   <div bind:this={mapContainer} class="map"></div>

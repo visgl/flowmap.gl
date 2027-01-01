@@ -28,7 +28,7 @@ flowmap.gl requires the following peer dependencies:
 | `@luma.gl/core`, `@luma.gl/engine`, `@luma.gl/shaders` | ^10.0.7 | GPU rendering used by flowmap layers |
 | `react` | ^19.2.0 | Required for React integration |
 | `react-dom` | ^19.2.0 | Required for React integration |
-| `mapbox-gl` or `maplibre-gl` | ^2.0.0 | Background map (optional) |
+| `maplibre-gl` | ^6.0.0 | Background map (optional) |
 
 ## Quick Start
 

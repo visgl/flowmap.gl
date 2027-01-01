@@ -11,24 +11,31 @@ This guide shows how to integrate flowmap.gl with React and react-map-gl for a f
 Install the required dependencies:
 
 ```bash
-npm install @flowmap.gl/layers@next @flowmap.gl/data@next deck.gl @deck.gl/react react-map-gl mapbox-gl
+npm install @flowmap.gl/layers@next @flowmap.gl/data@next deck.gl @deck.gl/react react-map-gl maplibre-gl
 ```
 
 deck.gl v10 requires React 19. HTML inside `DeckGL`, including the base map, goes into
 `<Html>`; React Map GL 8.2 or later then follows the deck.gl camera. flowmap.gl layers
 only support WebGL2, so pass `deviceProps={{type: 'webgl'}}`: deck.gl prefers WebGPU.
 
+The base map uses [MapLibre](https://maplibre.org/) with free
+[OpenFreeMap](https://openfreemap.org/) styles, so you don't need an access token. MapLibre
+needs to know where its worker script is: the examples use Vite's `?worker&url` import, and
+the [vanilla JavaScript guide](./vanilla-js.md#using-with-webpack) shows the Webpack version.
+
 ## Basic Setup
 
 ```tsx
 import {useState, useEffect} from 'react';
 import {DeckGL, Html} from '@deck.gl/react';
-import {Map} from 'react-map-gl/mapbox';
+import {Map} from 'react-map-gl/maplibre';
+import {setWorkerUrl} from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import {FlowmapLayer} from '@flowmap.gl/layers';
 import {getViewStateForLocations} from '@flowmap.gl/data';
-import 'mapbox-gl/dist/mapbox-gl.css';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
-const MAPBOX_TOKEN = 'your-mapbox-token';
+setWorkerUrl(maplibreWorkerUrl);
 
 function App() {
   const [viewState, setViewState] = useState({
@@ -74,10 +81,7 @@ function App() {
       layers={layers}
     >
       <Html behind>
-        <Map
-          mapboxAccessToken={MAPBOX_TOKEN}
-          mapStyle="mapbox://styles/mapbox/dark-v10"
-        />
+        <Map mapStyle="https://tiles.openfreemap.org/styles/dark" />
       </Html>
     </DeckGL>
   );
@@ -160,10 +164,7 @@ function App() {
         layers={layers}
       >
         <Html behind>
-          <Map
-            mapboxAccessToken={MAPBOX_TOKEN}
-            mapStyle="mapbox://styles/mapbox/dark-v10"
-          />
+          <Map mapStyle="https://tiles.openfreemap.org/styles/dark" />
         </Html>
       </DeckGL>
 
@@ -223,12 +224,14 @@ Here's a full example with UI controls for common settings:
 ```tsx
 import {useState, useEffect, useMemo} from 'react';
 import {DeckGL, Html} from '@deck.gl/react';
-import {Map} from 'react-map-gl/mapbox';
+import {Map} from 'react-map-gl/maplibre';
+import {setWorkerUrl} from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import {FlowmapLayer, PickingType} from '@flowmap.gl/layers';
 import {getViewStateForLocations} from '@flowmap.gl/data';
-import 'mapbox-gl/dist/mapbox-gl.css';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
-const MAPBOX_TOKEN = 'your-mapbox-token';
+setWorkerUrl(maplibreWorkerUrl);
 
 function App() {
   const [viewState, setViewState] = useState(null);
@@ -313,11 +316,10 @@ function App() {
       >
         <Html behind>
           <Map
-            mapboxAccessToken={MAPBOX_TOKEN}
             mapStyle={
               darkMode
-                ? 'mapbox://styles/mapbox/dark-v10'
-                : 'mapbox://styles/mapbox/light-v10'
+                ? 'https://tiles.openfreemap.org/styles/dark'
+                : 'https://tiles.openfreemap.org/styles/positron'
             }
           />
         </Html>

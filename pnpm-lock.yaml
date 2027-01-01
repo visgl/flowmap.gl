@@ -455,9 +455,6 @@ importers:
       '@types/kdbush':
         specifier: ^3.0.5
         version: 3.0.5
-      '@types/mapbox__geo-viewport':
-        specifier: ^0.5.3
-        version: 0.5.3
       '@types/seedrandom':
         specifier: ^3.0.8
         version: 3.0.8
@@ -1709,9 +1706,6 @@ packages:
 
   '@types/kdbush@3.0.5':
     resolution: {integrity: sha512-tdJz7jaWFu4nR+8b2B+CdPZ6811ighYylWsu2hpsivapzW058yP0KdfZuNY89IiRe5jbKvBGXN3LQdN2KPXVdQ==}
-
-  '@types/mapbox__geo-viewport@0.5.3':
-    resolution: {integrity: sha512-ePOETPaFQGKjotA542lozN+uruPFyRCq/wCFN+SQA+tCjJzzgcj5EpZ8BGK3K1JLyD6U67Yqo6pZ0o6+DR1qwg==}
 
   '@types/minimist@1.2.5':
     resolution: {integrity: sha512-hov8bUuiLiyFPGyFPE1lwWhmzYbirOXQNNo40+y3zow8aFVTeyn3VWL0VFFfdNddA8S4Vf0Tc062rzyNr7Paag==}
@@ -6035,8 +6029,6 @@ snapshots:
   '@types/json-schema@7.0.15': {}
 
   '@types/kdbush@3.0.5': {}
-
-  '@types/mapbox__geo-viewport@0.5.3': {}
 
   '@types/minimist@1.2.5': {}
 

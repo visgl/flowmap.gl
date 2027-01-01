@@ -11,20 +11,27 @@ This guide shows how to integrate flowmap.gl with React and react-map-gl for a f
 Install the required dependencies:
 
 ```bash
-npm install @flowmap.gl/layers @flowmap.gl/data deck.gl@9 @deck.gl/react@9 react-map-gl mapbox-gl
+npm install @flowmap.gl/layers @flowmap.gl/data deck.gl@9 @deck.gl/react@9 react-map-gl maplibre-gl
 ```
+
+The base map uses [MapLibre](https://maplibre.org/) with free
+[OpenFreeMap](https://openfreemap.org/) styles, so you don't need an access token. MapLibre
+needs to know where its worker script is: the examples use Vite's `?worker&url` import, and
+the [vanilla JavaScript guide](./vanilla-js.md#using-with-webpack) shows the Webpack version.
 
 ## Basic Setup
 
 ```tsx
 import {useState, useEffect} from 'react';
 import DeckGL from '@deck.gl/react';
-import {Map} from 'react-map-gl/mapbox';
+import {Map} from 'react-map-gl/maplibre';
+import {setWorkerUrl} from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import {FlowmapLayer} from '@flowmap.gl/layers';
 import {getViewStateForLocations, type ViewState} from '@flowmap.gl/data';
-import 'mapbox-gl/dist/mapbox-gl.css';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
-const MAPBOX_TOKEN = 'your-mapbox-token';
+setWorkerUrl(maplibreWorkerUrl);
 
 function App() {
   const [viewState, setViewState] = useState<ViewState>({
@@ -68,10 +75,7 @@ function App() {
       controller={true}
       layers={layers}
     >
-      <Map
-        mapboxAccessToken={MAPBOX_TOKEN}
-        mapStyle="mapbox://styles/mapbox/dark-v10"
-      />
+      <Map mapStyle="https://tiles.openfreemap.org/styles/dark" />
     </DeckGL>
   );
 }
@@ -151,10 +155,7 @@ function App() {
         controller={true}
         layers={layers}
       >
-        <Map
-          mapboxAccessToken={MAPBOX_TOKEN}
-          mapStyle="mapbox://styles/mapbox/dark-v10"
-        />
+        <Map mapStyle="https://tiles.openfreemap.org/styles/dark" />
       </DeckGL>
 
       {tooltip && (
@@ -213,16 +214,18 @@ Here's a full example with UI controls for common settings:
 ```tsx
 import {useState, useEffect, useMemo} from 'react';
 import DeckGL from '@deck.gl/react';
-import {Map} from 'react-map-gl/mapbox';
+import {Map} from 'react-map-gl/maplibre';
+import {setWorkerUrl} from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import {FlowmapLayer, PickingType} from '@flowmap.gl/layers';
 import {
   getViewStateForLocations,
   type FlowLinesRenderingMode,
   type ViewState,
 } from '@flowmap.gl/data';
-import 'mapbox-gl/dist/mapbox-gl.css';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
-const MAPBOX_TOKEN = 'your-mapbox-token';
+setWorkerUrl(maplibreWorkerUrl);
 
 function App() {
   const [viewState, setViewState] = useState<ViewState | null>(null);
@@ -305,11 +308,10 @@ function App() {
         style={{mixBlendMode: darkMode ? 'screen' : 'darken'}}
       >
         <Map
-          mapboxAccessToken={MAPBOX_TOKEN}
           mapStyle={
             darkMode
-              ? 'mapbox://styles/mapbox/dark-v10'
-              : 'mapbox://styles/mapbox/light-v10'
+              ? 'https://tiles.openfreemap.org/styles/dark'
+              : 'https://tiles.openfreemap.org/styles/positron'
           }
         />
       </DeckGL>
