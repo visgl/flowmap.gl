@@ -136,9 +136,6 @@ Create a `Map.svelte` component:
     width: 100%;
     height: 100%;
   }
-  .map {
-    opacity: 0.5;
-  }
   .deck {
     mix-blend-mode: screen;
   }
@@ -337,9 +334,6 @@ Extend the component to support tooltips:
     position: absolute;
     width: 100%;
     height: 100%;
-  }
-  .map {
-    opacity: 0.5;
   }
   .deck {
     mix-blend-mode: screen;

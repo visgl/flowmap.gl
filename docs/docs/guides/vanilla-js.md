@@ -324,6 +324,9 @@ function setupControls() {
     map.setStyle(
       `https://tiles.openfreemap.org/styles/${config.darkMode ? 'dark' : 'positron'}`,
     );
+    document.getElementById('deck-canvas').style.mixBlendMode = config.darkMode
+      ? 'screen'
+      : 'darken';
     updateDeck();
   });
 

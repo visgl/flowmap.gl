@@ -17,8 +17,7 @@
   let deck;
   let flowmapData;
 
-  const MAP_STYLE_DARK =
-    'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
+  const MAP_STYLE_DARK = 'https://tiles.openfreemap.org/styles/dark';
 
   onMount(() => {
     let cancelled = false;
