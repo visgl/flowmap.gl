@@ -40,6 +40,9 @@ Link between docs pages with relative file paths, such as `./data-format.md`. Th
 stay within the reader's version, while `/docs/...` links always lead to the latest
 release.
 
+`docs/static/llms.txt` is an index of these docs for LLMs. It is written by hand, so
+update it when releasing a version or when adding, moving or removing a page.
+
 ### Combined docs and demo build
 
 From the repository root:
