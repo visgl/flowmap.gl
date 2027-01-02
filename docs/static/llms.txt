@@ -1,0 +1,53 @@
+# Flowmap.gl
+
+> Flowmap.gl is a flow map drawing layer for deck.gl. It visualizes movement between geographic locations, such as migration, commuting or trade, and is rendered in WebGL2. It works with React, Svelte or vanilla JavaScript.
+
+The npm packages are `@flowmap.gl/layers` (`FlowmapLayer`) and `@flowmap.gl/data` (data providers, clustering, types and helpers such as `getViewStateForLocations`).
+
+There are two current versions, and their installation and some APIs differ:
+
+- 9.5 is the latest release and needs deck.gl 9: `npm install @flowmap.gl/layers @flowmap.gl/data deck.gl@9`
+- 10.0 is a prerelease and needs deck.gl 10: `npm install @flowmap.gl/layers@next @flowmap.gl/data@next deck.gl@10`. A standalone `Deck` or `DeckGL` also needs `deviceProps: {type: 'webgl'}`, because flowmap.gl doesn't support WebGPU.
+
+Use 9.5 unless the project already uses deck.gl 10 or needs custom projections. The links below lead to the Markdown sources of the docs at https://flowmap.gl/docs/intro (9.5) and https://flowmap.gl/docs/next/intro (10.0).
+
+## Docs (9.5)
+
+- [Introduction](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/versioned_docs/version-9.5/intro.md): Features, minimal example and example projects
+- [Getting Started](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/versioned_docs/version-9.5/getting-started.md): Installation, dependencies and a quick start
+- [Data Format](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/versioned_docs/version-9.5/data-format.md): Locations, flows, accessors and loading CSV or JSON
+- [FAQ](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/versioned_docs/version-9.5/faq.md): Troubleshooting performance, rendering, events and clustering
+
+## Guides (9.5)
+
+- [React Integration](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/versioned_docs/version-9.5/guides/react-integration.md): Flow map over a basemap with react-map-gl, tooltips and controls
+- [Vanilla JavaScript](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/versioned_docs/version-9.5/guides/vanilla-js.md): Use without a framework, with Vite or webpack
+- [Svelte Integration](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/versioned_docs/version-9.5/guides/svelte.md): Svelte component, reactive controls and SvelteKit
+
+## API Reference (9.5)
+
+- [FlowmapLayer](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/versioned_docs/version-9.5/api/flowmap-layer.md): All props, events, rendering modes, globe view and legend widget
+- [Color Schemes](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/versioned_docs/version-9.5/api/color-schemes.md): Built-in and custom color schemes
+- [Clustering](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/versioned_docs/version-9.5/api/clustering.md): How locations are clustered and how to configure it
+- [TypeScript Types](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/versioned_docs/version-9.5/api/types.md): Data, accessor, state, picking and clustering types
+
+## Docs (10.0 prerelease)
+
+- [Introduction](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/docs/intro.md): Features, minimal example and example projects
+- [Getting Started](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/docs/getting-started.md): Installation, dependencies and a quick start
+- [Data Format](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/docs/data-format.md): Locations, flows, accessors and loading CSV or JSON
+- [FAQ](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/docs/faq.md): Troubleshooting performance, rendering, events and clustering
+- [React Integration](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/docs/guides/react-integration.md): Flow map over a basemap with react-map-gl, tooltips and controls
+- [Vanilla JavaScript](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/docs/guides/vanilla-js.md): Use without a framework, with Vite or webpack
+- [Svelte Integration](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/docs/guides/svelte.md): Svelte component, reactive controls and SvelteKit
+- [FlowmapLayer](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/docs/api/flowmap-layer.md): All props, events, rendering modes, globe view, custom projections and legend widget
+- [Color Schemes](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/docs/api/color-schemes.md): Built-in and custom color schemes
+- [Clustering](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/docs/api/clustering.md): How locations are clustered and how to configure it
+- [TypeScript Types](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/docs/api/types.md): Data, accessor, state, picking and clustering types
+
+## Optional
+
+- [Live demo](https://flowmap.gl/demo/): Interactive example app
+- [Example projects](https://github.com/visgl/flowmap.gl/tree/main/examples): React, React with a web worker, Svelte and vanilla JavaScript apps, all for 10.0
+- [Development](https://raw.githubusercontent.com/visgl/flowmap.gl/main/docs/docs/development.md): Building and testing flowmap.gl itself
+- [Changelog](https://raw.githubusercontent.com/visgl/flowmap.gl/main/CHANGELOG.md): Release notes
